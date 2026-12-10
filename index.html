@@ -111,6 +111,10 @@
         }
     </script>
 
+    <!-- GSAP & ScrollTrigger for Cinematic Footer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
     <style>
         body {
             background-color: #07090E;
@@ -163,7 +167,7 @@
             transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* ---------- Forge Splash Screen (Full Brand Name, No Dot) ---------- */
+        /* ---------- Forge Splash Screen (Slow & Smooth, Full Brand Name) ---------- */
         #vipSplash {
             position: fixed;
             inset: 0;
@@ -173,7 +177,7 @@
             cursor: pointer;
             user-select: none;
             padding: 0 16px;
-            animation: splashFailsafe 0.4s ease 6.5s forwards;
+            animation: splashFailsafe 0.4s ease 9.5s forwards;
         }
         @keyframes splashFailsafe {
             to { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -182,7 +186,7 @@
             position: absolute;
             inset: 0;
             background: #07090E;
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .splash-heat {
             position: absolute;
@@ -192,7 +196,7 @@
             background: radial-gradient(circle, rgba(255, 129, 77, 0.2) 0%, rgba(99, 102, 241, 0.1) 42%, transparent 70%);
             opacity: 0;
             transform: scale(0.8);
-            transition: opacity 0.8s ease, transform 1s ease;
+            transition: opacity 0.9s ease, transform 1.1s ease;
             pointer-events: none;
         }
         .splash-heat.active {
@@ -220,7 +224,7 @@
             background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
             opacity: 0;
             transform: scaleX(0.3);
-            transition: opacity 0.5s ease, transform 0.6s ease;
+            transition: opacity 0.6s ease, transform 0.7s ease;
         }
         .splash-anvil.active {
             opacity: 1;
@@ -277,7 +281,7 @@
             text-transform: uppercase;
             color: #94A3B8;
             opacity: 0;
-            transition: opacity 0.65s ease, letter-spacing 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.75s ease, letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .splash-tagline.active {
             opacity: 1;
@@ -294,6 +298,73 @@
             text-transform: uppercase;
             color: rgba(148, 163, 184, 0.55);
             transition: opacity 0.3s ease;
+        }
+
+        /* ---------- Cinematic Motion Footer ---------- */
+        .cinematic-footer-wrapper {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            background-color: #07090E;
+            color: #F8FAFC;
+        }
+        @keyframes footer-breathe {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+        @keyframes footer-scroll-marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @keyframes footer-heartbeat {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(244, 63, 94, 0.5)); }
+            15%, 45% { transform: scale(1.2); filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.85)); }
+            30% { transform: scale(1); }
+        }
+        .animate-footer-breathe { animation: footer-breathe 8s ease-in-out infinite alternate; }
+        .animate-footer-scroll-marquee { animation: footer-scroll-marquee 35s linear infinite; }
+        .animate-footer-heartbeat { animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite; }
+
+        .footer-bg-grid {
+            background-size: 60px 60px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+        }
+        .footer-aurora {
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.22) 0%, rgba(6, 182, 212, 0.14) 40%, transparent 70%);
+        }
+        .footer-glass-pill {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+        }
+        .footer-glass-pill:hover {
+            background: linear-gradient(145deg, rgba(99, 102, 241, 0.18) 0%, rgba(6, 182, 212, 0.06) 100%);
+            border-color: rgba(99, 102, 241, 0.45);
+            color: #FFFFFF;
+        }
+        .footer-giant-bg-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20vw;
+            line-height: 0.78;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .footer-text-glow {
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.45) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0px 0px 20px rgba(99, 102, 241, 0.2));
         }
 
         /* Custom Scrollbar */
@@ -400,498 +471,456 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 hero-glow overflow-hidden">
-        <!-- Decorative Grid Background -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b18_1px,transparent_1px),linear-gradient(to_bottom,#1e293b18_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+    <!-- Main Content Wrapper (Sits above the Curtain-Reveal Footer) -->
+    <main class="relative z-10 bg-[#07090E] border-b border-slate-800/80 shadow-2xl">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <!-- Official MSME Verified Badge with Copy Button -->
-            <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-indigo-950/70 border border-indigo-500/40 text-indigo-200 text-xs sm:text-sm font-medium mb-8 shadow-lg shadow-indigo-950/50">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1.5"></i>Govt. of India MSME Registered</span>
-                <span class="text-slate-600 hidden sm:inline">•</span>
-                <span class="font-mono text-amber-300 font-semibold tracking-wide">UDYAM-UP-01-0220047</span>
-                <button onclick="copyUdyamNumber('heroCopyTooltip')" class="ml-1 px-2.5 py-0.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700 text-[11px] transition-all flex items-center gap-1" title="Copy Udyam Registration Number">
-                    <i class="fa-regular fa-copy"></i>
-                    <span id="heroCopyTooltip">Copy</span>
-                </button>
-            </div>
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 hero-glow overflow-hidden">
+            <!-- Decorative Grid Background -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b18_1px,transparent_1px),linear-gradient(to_bottom,#1e293b18_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 
-            <!-- Main Futuristic Heading -->
-            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-5xl mx-auto leading-[1.12] mb-6">
-                Building Next-Gen <span class="gradient-text">AI EdTech &amp; Utility</span> Platforms
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="text-slate-400 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto font-normal leading-relaxed mb-10">
-                Official digital ecosystem of <strong class="text-white font-semibold">VIP Tech Creations</strong>, a Govt. of India MSME-registered software studio. Empowering competitive exam aspirants (UPSC CDS, SSC, Stenography) with AI-powered mock tests, Master revision suites (GS, Math, Vocab), Sarkari form utilities, and the flagship <strong class="text-emerald-400 font-medium">Super Speedo</strong> mobile app.
-            </p>
-
-            <!-- Hero CTA Buttons -->
-            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-16">
-                <a href="#projects" class="vip-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-indigo-50 font-semibold text-base shadow-xl shadow-white/10 transition-all transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-rocket text-indigo-600"></i>
-                    <span>Explore All 9 Projects</span>
-                </a>
-                <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-200 font-semibold text-base border border-indigo-500/40 transition-all">
-                    <i class="fa-solid fa-brain text-indigo-400"></i>
-                    <span>Launch Examcracker AI</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-                <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-semibold text-base border border-slate-700/80 transition-all">
-                    <i class="fa-brands fa-github text-lg text-cyan-400"></i>
-                    <span>@viptechcreations</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                </a>
-            </div>
-
-            <!-- Quick Ecosystem Stats Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-400 mb-1">8</div>
-                    <div class="text-xs sm:text-sm text-slate-400">Live Web &amp; AI Platforms</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mb-1">1</div>
-                    <div class="text-xs sm:text-sm text-slate-400">Flagship Android App</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-400 mb-1">GitHub</div>
-                    <div class="text-xs sm:text-sm text-slate-400">@viptechcreations</div>
-                </div>
-                <div class="glass-card rounded-2xl p-5 text-center">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-amber-400 mb-1">MSME</div>
-                    <div class="text-xs sm:text-sm text-slate-400">UP-01 Registered</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Filterable Project Showcase -->
-    <section id="projects" class="py-20 relative border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div>
-                    <div class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-cubes"></i> Official Live Ecosystem • viptechcreations.github.io
-                    </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
-                        Web &amp; AI Platforms &amp; Mobile App
-                    </h2>
-                </div>
-
-                <!-- Interactive Filter Tabs -->
-                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 self-start md:self-auto gap-1">
-                    <button onclick="filterProjects('all')" id="tab-all" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md">
-                        All Projects (9)
-                    </button>
-                    <button onclick="filterProjects('web')" id="tab-web" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-globe mr-1.5 text-cyan-400"></i>Web &amp; AI Platforms (8)
-                    </button>
-                    <button onclick="filterProjects('app')" id="tab-app" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                        <i class="fa-brands fa-android mr-1.5 text-emerald-400"></i>Mobile Apps (1)
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <!-- Official MSME Verified Badge with Copy Button -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-indigo-950/70 border border-indigo-500/40 text-indigo-200 text-xs sm:text-sm font-medium mb-8 shadow-lg shadow-indigo-950/50">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1.5"></i>Govt. of India MSME Registered</span>
+                    <span class="text-slate-600 hidden sm:inline">•</span>
+                    <span class="font-mono text-amber-300 font-semibold tracking-wide">UDYAM-UP-01-0220047</span>
+                    <button onclick="copyUdyamNumber('heroCopyTooltip')" class="ml-1 px-2.5 py-0.5 rounded-full bg-slate-900/90 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700 text-[11px] transition-all flex items-center gap-1" title="Copy Udyam Registration Number">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="heroCopyTooltip">Copy</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Projects Grid (Populated via JS for clean filtering & modal preview) -->
-            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamic Cards Rendered Here -->
-            </div>
-        </div>
-    </section>
+                <!-- Main Futuristic Heading -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-5xl mx-auto leading-[1.12] mb-6">
+                    Building Next-Gen <span class="gradient-text">AI EdTech &amp; Utility</span> Platforms
+                </h1>
 
-    <!-- Official Channels & Community Hub Section (Upgraded with SocialCard UI) -->
-    <section id="channels" class="py-20 bg-slate-950/60 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <div class="text-cyan-400 font-semibold text-sm uppercase tracking-wider mb-2">
-                    <i class="fa-solid fa-tower-broadcast mr-1"></i> Official Hubs &amp; Community
-                </div>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
-                    Official Channels &amp; Open Repositories
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base">
-                    Connect with VIP Tech Creations on GitHub, Instagram, and YouTube, or explore our specialized competitive exam learning communities.
+                <!-- Subtitle -->
+                <p class="text-slate-400 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto font-normal leading-relaxed mb-10">
+                    Official digital ecosystem of <strong class="text-white font-semibold">VIP Tech Creations</strong>, a Govt. of India MSME-registered software studio. Empowering competitive exam aspirants (UPSC CDS, SSC, Stenography) with AI-powered mock tests, Master revision suites (GS, Math, Vocab), Sarkari form utilities, and the flagship <strong class="text-emerald-400 font-medium">Super Speedo</strong> mobile app.
                 </p>
-            </div>
 
-            <!-- Primary 3 Social Cards (GitHub, Instagram, YouTube) -->
-            <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
-                <!-- GitHub Social Card -->
-                <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" aria-label="GitHub, @viptechcreations"
-                   class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 text-white">
-                    <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-                    </div>
-                    <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
-                    </div>
-                    <div class="relative z-10">
-                        <p class="font-display text-3xl font-semibold tracking-tight">GitHub</p>
-                        <p class="mt-1 text-sm opacity-75">@viptechcreations • Open Hub</p>
-                    </div>
-                </a>
-
-                <!-- Instagram Social Card -->
-                <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @viptechcreations"
-                   class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-fuchsia-600 via-pink-600 to-orange-500 text-white">
-                    <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-                    </div>
-                    <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
-                    </div>
-                    <div class="relative z-10">
-                        <p class="font-display text-3xl font-semibold tracking-tight">Instagram</p>
-                        <p class="mt-1 text-sm opacity-75">@viptechcreations • Follow</p>
-                    </div>
-                </a>
-
-                <!-- YouTube Social Card -->
-                <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" aria-label="YouTube, @VIPTechCreations"
-                   class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-red-500 to-red-700 text-white">
-                    <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-                    </div>
-                    <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
-                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-                    </div>
-                    <div class="relative z-10">
-                        <p class="font-display text-3xl font-semibold tracking-tight">YouTube</p>
-                        <p class="mt-1 text-sm opacity-75">@VIPTechCreations • Subscribe</p>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Specialized Learning Communities Strip -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                <!-- Examcracker Steno -->
-                <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4 relative overflow-hidden">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-500 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
-                            <i class="fa-solid fa-pen-nib"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display text-lg font-bold text-white">Examcracker Steno</h3>
-                            <p class="text-slate-400 text-xs mt-0.5">Hindi Stenography (Rishi System) &amp; Typing Drills Hub</p>
-                        </div>
-                    </div>
-                    <button onclick="openChannelPreview('Examcracker Steno')" class="px-3.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 text-xs font-semibold shrink-0 transition-colors">
-                        Overview
-                    </button>
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-16">
+                    <a href="#projects" class="vip-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-indigo-50 font-semibold text-base shadow-xl shadow-white/10 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-rocket text-indigo-600"></i>
+                        <span>Explore All 9 Projects</span>
+                    </a>
+                    <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-200 font-semibold text-base border border-indigo-500/40 transition-all">
+                        <i class="fa-solid fa-brain text-indigo-400"></i>
+                        <span>Launch Examcracker AI</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                    <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-semibold text-base border border-slate-700/80 transition-all">
+                        <i class="fa-brands fa-github text-lg text-cyan-400"></i>
+                        <span>@viptechcreations</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
                 </div>
 
-                <!-- Reasoning Athlete -->
-                <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4 relative overflow-hidden">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-display text-lg font-bold text-white">Reasoning Athlete</h3>
-                            <p class="text-slate-400 text-xs mt-0.5">Analytical Reasoning Shortcuts &amp; Daily Exam Discipline</p>
-                        </div>
+                <!-- Quick Ecosystem Stats Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-400 mb-1">8</div>
+                        <div class="text-xs sm:text-sm text-slate-400">Live Web &amp; AI Platforms</div>
                     </div>
-                    <button onclick="openChannelPreview('Reasoning Athlete')" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold shrink-0 transition-colors">
-                        Overview
-                    </button>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mb-1">1</div>
+                        <div class="text-xs sm:text-sm text-slate-400">Flagship Android App</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-400 mb-1">GitHub</div>
+                        <div class="text-xs sm:text-sm text-slate-400">@viptechcreations</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 text-center">
+                        <div class="font-display text-2xl sm:text-3xl font-bold text-amber-400 mb-1">MSME</div>
+                        <div class="text-xs sm:text-sm text-slate-400">UP-01 Registered</div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Organization & Official MSME Credential Section -->
-    <section id="about" class="py-20 relative border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
-                <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Studio Identity Column -->
-                    <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
-                        <div class="relative mb-6">
-                            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-400 p-1 shadow-2xl shadow-indigo-500/30">
-                                <div class="w-full h-full bg-slate-950 rounded-[22px] flex flex-col items-center justify-center">
-                                    <span class="font-display font-bold text-3xl sm:text-4xl text-white tracking-wider">VIP</span>
-                                    <span class="text-[10px] font-bold tracking-widest uppercase text-indigo-400 mt-1">Tech Studio</span>
-                                </div>
-                            </div>
-                            <span class="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg">
-                                MSME Verified
-                            </span>
+        <!-- Interactive Filterable Project Showcase -->
+        <section id="projects" class="py-20 relative border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <div class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-cubes"></i> Official Live Ecosystem • viptechcreations.github.io
                         </div>
-
-                        <div class="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-1">
-                            Official Software &amp; EdTech Studio
-                        </div>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
-                            VIP Tech Creations
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                            Web &amp; AI Platforms &amp; Mobile App
                         </h2>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-                            <strong class="text-white">VIP Tech Creations</strong> is a Govt. of India MSME-registered digital product studio dedicated to engineering AI-powered mock test platforms, Master learning apps, Sarkari exam utilities, and high-performance mobile apps like <strong class="text-emerald-400">Super Speedo</strong> for learners across India.
-                        </p>
-
-                        <!-- Quick Badges -->
-                        <div class="flex flex-wrap justify-center lg:justify-start gap-2">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-                                <i class="fa-solid fa-code text-indigo-400 mr-1.5"></i>Full-Stack Web &amp; App Studio
-                            </span>
-                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-                                <i class="fa-brands fa-github text-cyan-400 mr-1.5"></i>@viptechcreations
-                            </span>
-                            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-300 font-mono">
-                                <i class="fa-solid fa-certificate text-emerald-400 mr-1.5"></i>UDYAM-UP-01-0220047
-                            </span>
-                        </div>
                     </div>
 
-                    <!-- Tech Stack & Official MSME Credential Card Column -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <h3 class="font-display text-xl font-bold text-white border-b border-slate-800 pb-3">
-                            Core Technology Stack &amp; Official MSME Credentials
-                        </h3>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">Flutter &amp; Dart</div>
-                                    <div class="text-xs text-slate-400">Android Apps</div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-brands fa-html5 text-2xl text-orange-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">HTML5 &amp; JS</div>
-                                    <div class="text-xs text-slate-400">Interactive Web</div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-solid fa-wind text-2xl text-sky-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">Tailwind CSS</div>
-                                    <div class="text-xs text-slate-400">Modern UI/UX</div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-solid fa-fire text-2xl text-amber-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">Firebase</div>
-                                    <div class="text-xs text-slate-400">Cloud &amp; Realtime</div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-solid fa-wand-magic-sparkles text-2xl text-purple-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">AI Integration</div>
-                                    <div class="text-xs text-slate-400">Smart Mock Systems</div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
-                                <i class="fa-solid fa-store text-2xl text-emerald-400"></i>
-                                <div>
-                                    <div class="font-semibold text-white text-sm">App Publishing</div>
-                                    <div class="text-xs text-slate-400">Amazon &amp; Uptodown</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Official MSME / Udyam Credential Card -->
-                        <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/80 via-slate-900/95 to-slate-950 border border-indigo-500/40 shadow-xl relative overflow-hidden">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800/90">
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl shrink-0">
-                                        <i class="fa-solid fa-building-shield"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Official MSME Credential • Govt. of India</div>
-                                        <div class="text-base sm:text-lg font-display font-bold text-white">VIP Tech Creations</div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2 self-start sm:self-center">
-                                    <span id="udyamBadgeText" class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 font-mono text-xs sm:text-sm font-bold text-emerald-400">
-                                        UDYAM-UP-01-0220047
-                                    </span>
-                                    <button onclick="copyUdyamNumber('founderCopyTooltip')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center gap-1.5">
-                                        <i class="fa-regular fa-copy"></i>
-                                        <span id="founderCopyTooltip">Copy</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">Enterprise Name &amp; Type</span>
-                                    <span class="text-slate-200 font-semibold">VIP Tech Creations • Micro Enterprise</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">Verification Status</span>
-                                    <span class="text-emerald-400 font-semibold">Active • Govt. of India Udyam Portal</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">Activity Classification</span>
-                                    <span class="text-slate-200 font-semibold">NIC 62011 - Computer Programming &amp; EdTech Services</span>
-                                </div>
-                                <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">State &amp; URN</span>
-                                    <span class="text-amber-300 font-mono font-semibold">Uttar Pradesh - UP-01 • UDYAM-UP-01-0220047</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Professional Footer -->
-    <footer class="bg-slate-950 border-t border-slate-900 pt-16 pb-12 text-slate-400 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-                <!-- Col 1: Brand Info & Official VIP Logo Asset Generator -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-md shadow-indigo-500/20">
-                            <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                                <span class="font-display font-bold text-base tracking-wider text-white">VIP</span>
-                            </div>
-                        </div>
-                        <span class="font-display font-bold text-lg text-white">VIP Tech Creations</span>
-                    </div>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Building AI-powered mock test platforms, competitive exam web suites, and Android utilities under the official banner of VIP Tech Creations.
-                    </p>
-                    <div class="pt-1 flex flex-col gap-2">
-                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/30 text-[11px] text-emerald-300 font-mono w-fit">
-                            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-                            URN: UDYAM-UP-01-0220047
-                        </span>
-                        <a href="https://viptechcreations.github.io/" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-mono">
-                            https://viptechcreations.github.io/
-                        </a>
-                        <button onclick="downloadOfficialVipLogo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-950/60 hover:bg-indigo-900/70 border border-indigo-500/30 text-[11px] text-indigo-300 font-medium w-fit transition-colors" title="Download 512x512 Official VIP Logo for Google Search Favicon">
-                            <i class="fa-solid fa-download text-cyan-400"></i>
-                            <span>Download VIP Logo (favicon.png)</span>
+                    <!-- Interactive Filter Tabs -->
+                    <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900/90 border border-slate-800 self-start md:self-auto gap-1">
+                        <button onclick="filterProjects('all')" id="tab-all" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-md">
+                            All Projects (9)
+                        </button>
+                        <button onclick="filterProjects('web')" id="tab-web" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+                            <i class="fa-solid fa-globe mr-1.5 text-cyan-400"></i>Web &amp; AI Platforms (8)
+                        </button>
+                        <button onclick="filterProjects('app')" id="tab-app" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+                            <i class="fa-brands fa-android mr-1.5 text-emerald-400"></i>Mobile Apps (1)
                         </button>
                     </div>
                 </div>
 
-                <!-- Col 2: Flagship Mobile App -->
-                <div>
-                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Flagship Mobile App (1)</h4>
-                    <ul class="space-y-2.5 text-xs">
-                        <li>
-                            <button onclick="openProjectModal('super-speedo')" class="hover:text-emerald-400 transition-colors flex items-center gap-2 text-left">
-                                <i class="fa-brands fa-android text-emerald-400"></i>
-                                <span>Super Speedo (Amazon Appstore &amp; Uptodown)</span>
-                            </button>
-                        </li>
-                    </ul>
-                    <div class="mt-4 p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400">
-                        Published officially under <strong class="text-slate-200">VIP Tech Creations (VIP Creation)</strong> on Amazon Appstore &amp; Uptodown.
+                <!-- Projects Grid (Populated via JS for clean filtering & modal preview) -->
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic Cards Rendered Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Official Channels & Community Hub Section (Upgraded with SocialCard UI) -->
+        <section id="channels" class="py-20 bg-slate-950/60 border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="text-cyan-400 font-semibold text-sm uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-tower-broadcast mr-1"></i> Official Hubs &amp; Community
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
+                        Official Channels &amp; Open Repositories
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base">
+                        Connect with VIP Tech Creations on GitHub, Instagram, and YouTube, or explore our specialized competitive exam learning communities.
+                    </p>
+                </div>
+
+                <!-- Primary 3 Social Cards (GitHub, Instagram, YouTube) -->
+                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
+                    <!-- GitHub Social Card -->
+                    <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" aria-label="GitHub, @viptechcreations"
+                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 text-white">
+                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                        </div>
+                        <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="font-display text-3xl font-semibold tracking-tight">GitHub</p>
+                            <p class="mt-1 text-sm opacity-75">@viptechcreations • Open Hub</p>
+                        </div>
+                    </a>
+
+                    <!-- Instagram Social Card -->
+                    <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @viptechcreations"
+                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-fuchsia-600 via-pink-600 to-orange-500 text-white">
+                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                        </div>
+                        <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="font-display text-3xl font-semibold tracking-tight">Instagram</p>
+                            <p class="mt-1 text-sm opacity-75">@viptechcreations • Follow</p>
+                        </div>
+                    </a>
+
+                    <!-- YouTube Social Card -->
+                    <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" aria-label="YouTube, @VIPTechCreations"
+                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl bg-gradient-to-br from-red-500 to-red-700 text-white">
+                        <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[260px] h-[260px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+                        </div>
+                        <div aria-hidden="true" class="relative z-10 flex w-16 h-16 items-center justify-center rounded-2xl backdrop-blur-sm bg-white/15">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+                        </div>
+                        <div class="relative z-10">
+                            <p class="font-display text-3xl font-semibold tracking-tight">YouTube</p>
+                            <p class="mt-1 text-sm opacity-75">@VIPTechCreations • Subscribe</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Specialized Learning Communities Strip -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <!-- Examcracker Steno -->
+                    <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4 relative overflow-hidden">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-500 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Examcracker Steno</h3>
+                                <p class="text-slate-400 text-xs mt-0.5">Hindi Stenography (Rishi System) &amp; Typing Drills Hub</p>
+                            </div>
+                        </div>
+                        <button onclick="openChannelPreview('Examcracker Steno')" class="px-3.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/30 text-xs font-semibold shrink-0 transition-colors">
+                            Overview
+                        </button>
+                    </div>
+
+                    <!-- Reasoning Athlete -->
+                    <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4 relative overflow-hidden">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Reasoning Athlete</h3>
+                                <p class="text-slate-400 text-xs mt-0.5">Analytical Reasoning Shortcuts &amp; Daily Exam Discipline</p>
+                            </div>
+                        </div>
+                        <button onclick="openChannelPreview('Reasoning Athlete')" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold shrink-0 transition-colors">
+                            Overview
+                        </button>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Col 3: Web & AI Platforms -->
-                <div>
-                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Live Web &amp; AI Platforms (8)</h4>
-                    <ul class="space-y-2 text-xs">
-                        <li>
-                            <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors font-medium text-indigo-300 flex items-center gap-1.5">
-                                <span>Examcracker Education (AI Mock)</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/GS-Master/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors font-medium text-blue-300 flex items-center gap-1.5">
-                                <span>GS Master</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/Math-master/" target="_blank" rel="noopener noreferrer" class="hover:text-violet-400 transition-colors font-medium text-violet-300 flex items-center gap-1.5">
-                                <span>Math Master</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://vocab-master-sigma.vercel.app/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition-colors font-medium text-purple-300 flex items-center gap-1.5">
-                                <span>Vocab Master App</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/library/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                                <span>Devi Ji Digital Library</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/SmartAbhyas/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
-                                <span>Smart Abhyas</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/lingua-officer/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
-                                <span>Lingua Officer</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://viptechcreations.github.io/sarkari-resizer/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1.5">
-                                <span>Sarkari Resizer</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                    </ul>
+        <!-- Organization & Official MSME Credential Section -->
+        <section id="about" class="py-20 relative border-t border-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Studio Identity Column -->
+                        <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
+                            <div class="relative mb-6">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-400 p-1 shadow-2xl shadow-indigo-500/30">
+                                    <div class="w-full h-full bg-slate-950 rounded-[22px] flex flex-col items-center justify-center">
+                                        <span class="font-display font-bold text-3xl sm:text-4xl text-white tracking-wider">VIP</span>
+                                        <span class="text-[10px] font-bold tracking-widest uppercase text-indigo-400 mt-1">Tech Studio</span>
+                                    </div>
+                                </div>
+                                <span class="absolute -bottom-2 -right-2 px-3 py-1 rounded-full bg-emerald-500 text-slate-950 font-bold text-xs shadow-lg">
+                                    MSME Verified
+                                </span>
+                            </div>
+
+                            <div class="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-1">
+                                Official Software &amp; EdTech Studio
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
+                                VIP Tech Creations
+                            </h2>
+                            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
+                                <strong class="text-white">VIP Tech Creations</strong> is a Govt. of India MSME-registered digital product studio dedicated to engineering AI-powered mock test platforms, Master learning apps, Sarkari exam utilities, and high-performance mobile apps like <strong class="text-emerald-400">Super Speedo</strong> for learners across India.
+                            </p>
+
+                            <!-- Quick Badges -->
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                                    <i class="fa-solid fa-code text-indigo-400 mr-1.5"></i>Full-Stack Web &amp; App Studio
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                                    <i class="fa-brands fa-github text-cyan-400 mr-1.5"></i>@viptechcreations
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-xs text-emerald-300 font-mono">
+                                    <i class="fa-solid fa-certificate text-emerald-400 mr-1.5"></i>UDYAM-UP-01-0220047
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack & Official MSME Credential Card Column -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <h3 class="font-display text-xl font-bold text-white border-b border-slate-800 pb-3">
+                                Core Technology Stack &amp; Official MSME Credentials
+                            </h3>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">Flutter &amp; Dart</div>
+                                        <div class="text-xs text-slate-400">Android Apps</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-brands fa-html5 text-2xl text-orange-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">HTML5 &amp; JS</div>
+                                        <div class="text-xs text-slate-400">Interactive Web</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-solid fa-wind text-2xl text-sky-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">Tailwind CSS</div>
+                                        <div class="text-xs text-slate-400">Modern UI/UX</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-solid fa-fire text-2xl text-amber-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">Firebase</div>
+                                        <div class="text-xs text-slate-400">Cloud &amp; Realtime</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-2xl text-purple-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">AI Integration</div>
+                                        <div class="text-xs text-slate-400">Smart Mock Systems</div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
+                                    <i class="fa-solid fa-store text-2xl text-emerald-400"></i>
+                                    <div>
+                                        <div class="font-semibold text-white text-sm">App Publishing</div>
+                                        <div class="text-xs text-slate-400">Amazon &amp; Uptodown</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Official MSME / Udyam Credential Card -->
+                            <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/80 via-slate-900/95 to-slate-950 border border-indigo-500/40 shadow-xl relative overflow-hidden">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-800/90">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl shrink-0">
+                                            <i class="fa-solid fa-building-shield"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Official MSME Credential • Govt. of India</div>
+                                            <div class="text-base sm:text-lg font-display font-bold text-white">VIP Tech Creations</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 self-start sm:self-center">
+                                        <span id="udyamBadgeText" class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-emerald-500/40 font-mono text-xs sm:text-sm font-bold text-emerald-400">
+                                            UDYAM-UP-01-0220047
+                                        </span>
+                                        <button onclick="copyUdyamNumber('founderCopyTooltip')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium transition-colors flex items-center gap-1.5">
+                                            <i class="fa-regular fa-copy"></i>
+                                            <span id="founderCopyTooltip">Copy</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                        <span class="text-slate-400 block mb-0.5">Enterprise Name &amp; Type</span>
+                                        <span class="text-slate-200 font-semibold">VIP Tech Creations • Micro Enterprise</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                        <span class="text-slate-400 block mb-0.5">Verification Status</span>
+                                        <span class="text-emerald-400 font-semibold">Active • Govt. of India Udyam Portal</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                        <span class="text-slate-400 block mb-0.5">Activity Classification</span>
+                                        <span class="text-slate-200 font-semibold">NIC 62011 - Computer Programming &amp; EdTech Services</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                                        <span class="text-slate-400 block mb-0.5">State &amp; URN</span>
+                                        <span class="text-amber-300 font-mono font-semibold">Uttar Pradesh - UP-01 • UDYAM-UP-01-0220047</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Col 4: Official Channels & Connect -->
-                <div>
-                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Official Channels &amp; Hub</h4>
-                    <ul class="space-y-2.5 text-xs mb-5">
-                        <li>
-                            <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:text-rose-400 transition-colors flex items-center gap-2 font-medium">
-                                <i class="fa-brands fa-youtube text-rose-500"></i>
-                                <span>@VIPTechCreations (YouTube)</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer" class="text-pink-300 hover:text-pink-400 transition-colors flex items-center gap-2 font-medium">
-                                <i class="fa-brands fa-instagram text-pink-500"></i>
-                                <span>@viptechcreations (Instagram)</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:text-indigo-400 transition-colors flex items-center gap-2 font-medium">
-                                <i class="fa-brands fa-github text-indigo-400"></i>
-                                <span>github.com/viptechcreations</span>
-                            </a>
-                        </li>
-                        <li><button onclick="openChannelPreview('Examcracker Steno')" class="hover:text-orange-400 transition-colors">Examcracker Steno Community</button></li>
-                        <li><button onclick="openChannelPreview('Reasoning Athlete')" class="hover:text-amber-400 transition-colors">Reasoning Athlete Hub</button></li>
-                    </ul>
-                    <button onclick="openContactModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 text-xs font-semibold transition-colors">
-                        <i class="fa-regular fa-envelope mr-1.5 text-indigo-400"></i>Inquire / Collaborate
-                    </button>
+    </main>
+
+    <!-- Cinematic Curtain-Reveal Footer -->
+    <div id="cinematicFooterWrapper" class="relative h-screen w-full" style="clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);">
+        <footer class="fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden cinematic-footer-wrapper">
+            
+            <!-- Ambient Light & Grid Background -->
+            <div class="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0"></div>
+            <div class="footer-bg-grid absolute inset-0 z-0 pointer-events-none"></div>
+
+            <!-- Giant Background Parallax Text -->
+            <div id="footerGiantText" class="footer-giant-bg-text absolute -bottom-[4vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none">
+                VIP TECH
+            </div>
+
+            <!-- 1. Diagonal Sleek Marquee -->
+            <div class="absolute top-12 left-0 w-full overflow-hidden border-y border-slate-800/80 bg-[#07090E]/70 backdrop-blur-md py-4 z-10 -rotate-2 scale-110 shadow-2xl">
+                <div class="flex w-max animate-footer-scroll-marquee text-xs md:text-sm font-bold tracking-[0.28em] text-slate-400 uppercase">
+                    <div class="flex items-center space-x-12 px-6">
+                        <span>AI EdTech Ecosystem</span> <span class="text-indigo-400">✦</span>
+                        <span>Govt. of India MSME</span> <span class="text-cyan-400">✦</span>
+                        <span>Free Mock Suites</span> <span class="text-indigo-400">✦</span>
+                        <span>Zero-Ad Utilities</span> <span class="text-cyan-400">✦</span>
+                        <span>Privacy-First Tools</span> <span class="text-indigo-400">✦</span>
+                    </div>
+                    <div class="flex items-center space-x-12 px-6">
+                        <span>AI EdTech Ecosystem</span> <span class="text-indigo-400">✦</span>
+                        <span>Govt. of India MSME</span> <span class="text-cyan-400">✦</span>
+                        <span>Free Mock Suites</span> <span class="text-indigo-400">✦</span>
+                        <span>Zero-Ad Utilities</span> <span class="text-cyan-400">✦</span>
+                        <span>Privacy-First Tools</span> <span class="text-indigo-400">✦</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Copyright Bottom Bar -->
-            <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <div>
-                    © <span id="currentYear"></span> <strong class="text-slate-300">VIP Tech Creations</strong> • MSME URN: <span class="font-mono text-slate-300">UDYAM-UP-01-0220047</span>
-                </div>
-                <div class="flex items-center gap-4">
-                    <span class="text-slate-400">Uttar Pradesh - UP-01, India 🇮🇳</span>
+            <!-- 2. Main Center Content -->
+            <div class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-20 w-full max-w-5xl mx-auto">
+                <h2 id="footerHeading" class="font-display text-5xl sm:text-7xl md:text-8xl font-black footer-text-glow tracking-tighter mb-10 text-center">
+                    Ready to crack it?
+                </h2>
+
+                <!-- Interactive Magnetic Pills -->
+                <div id="footerLinks" class="flex flex-col items-center gap-5 w-full">
+                    <!-- Primary Platform Pills -->
+                    <div class="flex flex-wrap justify-center gap-4 w-full">
+                        <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="magnetic-btn footer-glass-pill px-8 sm:px-10 py-4 sm:py-5 rounded-full text-white font-bold text-sm md:text-base flex items-center gap-3 cursor-pointer">
+                            <i class="fa-solid fa-brain text-indigo-400 text-lg"></i>
+                            <span>Launch ExamCracker AI</span>
+                        </a>
+                        <button onclick="openProjectModal('super-speedo')" class="magnetic-btn footer-glass-pill px-8 sm:px-10 py-4 sm:py-5 rounded-full text-white font-bold text-sm md:text-base flex items-center gap-3 cursor-pointer">
+                            <i class="fa-brands fa-android text-emerald-400 text-lg"></i>
+                            <span>Super Speedo App</span>
+                        </button>
+                    </div>
+
+                    <!-- Secondary Links -->
+                    <div class="flex flex-wrap justify-center gap-3 md:gap-4 w-full mt-1">
+                        <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="magnetic-btn footer-glass-pill px-5 py-2.5 rounded-full text-slate-300 font-medium text-xs md:text-sm hover:text-white cursor-pointer">
+                            <i class="fa-brands fa-github mr-1.5"></i>GitHub
+                        </a>
+                        <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" class="magnetic-btn footer-glass-pill px-5 py-2.5 rounded-full text-slate-300 font-medium text-xs md:text-sm hover:text-white cursor-pointer">
+                            <i class="fa-brands fa-youtube text-rose-500 mr-1.5"></i>YouTube
+                        </a>
+                        <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer" class="magnetic-btn footer-glass-pill px-5 py-2.5 rounded-full text-slate-300 font-medium text-xs md:text-sm hover:text-white cursor-pointer">
+                            <i class="fa-brands fa-instagram text-pink-500 mr-1.5"></i>Instagram
+                        </a>
+                        <button onclick="downloadOfficialVipLogo()" class="magnetic-btn footer-glass-pill px-5 py-2.5 rounded-full text-slate-300 font-medium text-xs md:text-sm hover:text-white cursor-pointer">
+                            <i class="fa-solid fa-download text-cyan-400 mr-1.5"></i>VIP Logo
+                        </button>
+                        <button onclick="openContactModal()" class="magnetic-btn footer-glass-pill px-5 py-2.5 rounded-full text-slate-300 font-medium text-xs md:text-sm hover:text-white cursor-pointer">
+                            <i class="fa-regular fa-paper-plane text-indigo-400 mr-1.5"></i>Contact Us
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
-    </footer>
+
+            <!-- 3. Bottom Bar / Credits -->
+            <div class="relative z-20 w-full pb-8 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-5">
+                <!-- Copyright & MSME URN -->
+                <div class="text-slate-400 text-[10px] md:text-xs font-semibold tracking-widest uppercase order-2 md:order-1 text-center md:text-left">
+                    © <span id="currentYear"></span> VIP Tech Creations • URN: <span class="text-emerald-400 font-mono">UDYAM-UP-01-0220047</span>
+                </div>
+
+                <!-- Crafted Badge -->
+                <div class="footer-glass-pill px-6 py-3 rounded-full flex items-center gap-2 order-1 md:order-2 cursor-default">
+                    <span class="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-widest">Crafted with</span>
+                    <span class="animate-footer-heartbeat text-sm md:text-base text-rose-500">❤</span>
+                    <span class="text-slate-400 text-[10px] md:text-xs font-bold uppercase tracking-widest">by</span>
+                    <span class="text-white font-black text-xs md:text-sm ml-1">VIP Tech Creations</span>
+                </div>
+
+                <!-- Back to top -->
+                <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="magnetic-btn w-12 h-12 rounded-full footer-glass-pill flex items-center justify-center text-slate-300 hover:text-white group order-3 cursor-pointer">
+                    <svg class="w-5 h-5 transform group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
 
     <!-- Interactive Project Detail Modal -->
     <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
@@ -956,7 +985,7 @@
         // Set Current Year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // ---------- Forge-Style "VIP Tech Creations" Splash Animation (No Dot) ----------
+        // ---------- Forge-Style "VIP Tech Creations" Splash Animation (Slow & Smooth) ----------
         (function initForgeSplash() {
             const splash = document.getElementById('vipSplash');
             if (!splash) return;
@@ -1029,7 +1058,7 @@
                         { transform: `translateX(${px * 0.6}px)` },
                         { transform: 'translateX(0px)' }
                     ],
-                    { duration: 130, easing: 'ease-out' }
+                    { duration: 150, easing: 'ease-out' }
                 );
             }
 
@@ -1048,7 +1077,7 @@
                     const x = Math.cos(angle) * speed;
                     const y = Math.sin(angle) * speed;
                     const fall = 30 + Math.random() * 45;
-                    const duration = 450 + Math.random() * 260;
+                    const duration = 550 + Math.random() * 300;
 
                     spark.animate(
                         [
@@ -1083,15 +1112,15 @@
             window.addEventListener('keydown', skipSplash, { once: true });
 
             // Start Forge Sequence
-            later(100, () => {
+            later(120, () => {
                 heat.classList.add('active');
                 anvil.classList.add('active');
             });
 
-            const strikeStep = 75;
+            const strikeStep = 135;
             letterNodes.forEach((node, idx) => {
-                const startMs = 200 + idx * strikeStep;
-                const impactMs = startMs + 115;
+                const startMs = 260 + idx * strikeStep;
+                const impactMs = startMs + 150;
                 const isLast = idx === letterNodes.length - 1;
 
                 later(startMs, () => {
@@ -1102,13 +1131,13 @@
                             { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF814D', textShadow: '0 0 8px rgba(255,129,77,0.3)', offset: 0.65 },
                             { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,129,77,0)', offset: 1 }
                         ],
-                        { duration: 850, easing: 'ease-out', fill: 'forwards' }
+                        { duration: 1150, easing: 'ease-out', fill: 'forwards' }
                     );
                 });
 
                 later(impactMs, () => {
                     jolt(isLast ? 3.5 : 1.6);
-                    node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 360 });
+                    node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
                     emitSparks(node.sparkOrigin, isLast ? 12 : 4);
                     if (isLast) {
                         tagline.classList.add('active');
@@ -1117,8 +1146,8 @@
             });
 
             // Handoff: Fly full wordmark to Navbar Brand Title & fade backdrop
-            const lastImpactMs = 200 + (letterNodes.length - 1) * strikeStep + 115;
-            later(lastImpactMs + 750, () => {
+            const lastImpactMs = 260 + (letterNodes.length - 1) * strikeStep + 150;
+            later(lastImpactMs + 1050, () => {
                 if (finished) return;
                 heat.classList.remove('active');
                 tagline.style.opacity = '0';
@@ -1138,10 +1167,10 @@
                             { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
                             { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0.08 }
                         ],
-                        { duration: 720, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
+                        { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
                     ).onfinish = finishSplash;
                 } else {
-                    later(700, finishSplash);
+                    later(900, finishSplash);
                 }
             });
         })();
@@ -1484,6 +1513,9 @@
                 }
             });
             mobileMenu.classList.add('hidden');
+            if (typeof ScrollTrigger !== 'undefined') {
+                setTimeout(() => ScrollTrigger.refresh(), 100);
+            }
         }
 
         // Open Project Modal
@@ -1628,9 +1660,48 @@
             if (e.target === contactModal) closeContactModal();
         });
 
+        // ---------- GSAP Cinematic Footer & Magnetic Buttons ----------
+        function initCinematicFooter() {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            const footerWrapper = document.getElementById('cinematicFooterWrapper');
+            if (footerWrapper) {
+                gsap.fromTo('#footerGiantText',
+                    { y: '10vh', scale: 0.82, opacity: 0 },
+                    {
+                        y: '0vh', scale: 1, opacity: 1, ease: 'power1.out',
+                        scrollTrigger: { trigger: footerWrapper, start: 'top 80%', end: 'bottom bottom', scrub: 1 }
+                    }
+                );
+
+                gsap.fromTo(['#footerHeading', '#footerLinks'],
+                    { y: 50, opacity: 0 },
+                    {
+                        y: 0, opacity: 1, stagger: 0.15, ease: 'power3.out',
+                        scrollTrigger: { trigger: footerWrapper, start: 'top 45%', end: 'bottom bottom', scrub: 1 }
+                    }
+                );
+            }
+
+            // Magnetic Button Effect
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, { x: x * 0.35, y: y * 0.35, scale: 1.05, duration: 0.35, ease: 'power2.out' });
+                });
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, scale: 1, duration: 1, ease: 'elastic.out(1, 0.35)' });
+                });
+            });
+        }
+
         // Initial Render on Page Load
         window.onload = function () {
             renderProjects('all');
+            initCinematicFooter();
         };
     </script>
 </body>
