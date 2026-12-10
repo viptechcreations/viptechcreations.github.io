@@ -102,7 +102,8 @@
                             border: '#1E293B',
                             accent: '#6366F1',
                             cyan: '#06B6D4',
-                            gold: '#F59E0B'
+                            gold: '#F59E0B',
+                            ember: '#FF814D'
                         }
                     }
                 }
@@ -118,7 +119,9 @@
         }
         /* Custom Ambient Glows */
         .hero-glow {
-            background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.2) 0%, rgba(6, 182, 212, 0.09) 40%, rgba(7, 9, 14, 0) 75%);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 129, 77, 0.12) 0%, rgba(7, 9, 14, 0) 42%),
+                radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.2) 0%, rgba(6, 182, 212, 0.09) 40%, rgba(7, 9, 14, 0) 75%);
         }
         .glass-nav {
             background: rgba(11, 15, 25, 0.8);
@@ -141,6 +144,167 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        /* Forge-Style CTA Sheen Effect */
+        .vip-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .vip-sheen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+            transform: translateX(-120%);
+            pointer-events: none;
+        }
+        .vip-sheen:hover::after {
+            transform: translateX(120%);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Glowing Ember Dot */
+        .vip-ember {
+            color: #FF814D;
+            text-shadow: 0 0 12px rgba(255, 129, 77, 0.65);
+        }
+        .group:hover .vip-ember {
+            animation: emberFlare 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes emberFlare {
+            30% {
+                color: #FFD6A3;
+                text-shadow: 0 0 16px rgba(255, 214, 160, 1), 0 0 30px rgba(255, 129, 77, 0.9);
+            }
+        }
+
+        /* ---------- Forge Splash Screen ---------- */
+        #vipSplash {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            user-select: none;
+            animation: splashFailsafe 0.4s ease 6s forwards;
+        }
+        @keyframes splashFailsafe {
+            to { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+        .splash-backdrop {
+            position: absolute;
+            inset: 0;
+            background: #07090E;
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .splash-heat {
+            position: absolute;
+            width: 72vmin;
+            height: 72vmin;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 129, 77, 0.2) 0%, rgba(99, 102, 241, 0.08) 42%, transparent 70%);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 1s ease;
+            pointer-events: none;
+        }
+        .splash-heat.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .splash-word {
+            position: relative;
+            display: flex;
+            align-items: baseline;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: clamp(72px, 16vw, 170px);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            transform-origin: top left;
+        }
+        .splash-anvil {
+            position: absolute;
+            left: -8%;
+            right: -8%;
+            bottom: 0.02em;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            opacity: 0;
+            transform: scaleX(0.3);
+            transition: opacity 0.5s ease, transform 0.6s ease;
+        }
+        .splash-anvil.active {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        .splash-letter-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .splash-letter {
+            display: inline-block;
+            opacity: 0;
+            transform-origin: bottom center;
+        }
+        .splash-flash {
+            position: absolute;
+            left: -25%;
+            right: -25%;
+            bottom: -0.08em;
+            height: 0.16em;
+            background: radial-gradient(ellipse at center, rgba(255, 214, 160, 0.95) 0%, rgba(255, 129, 77, 0.55) 38%, transparent 72%);
+            filter: blur(2px);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .splash-spark-origin {
+            position: absolute;
+            bottom: 0.08em;
+            left: 50%;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+        .splash-spark {
+            position: absolute;
+            border-radius: 9999px;
+            background: #FFD9A0;
+            box-shadow: 0 0 6px 1px rgba(255, 170, 90, 0.95), 0 0 14px 2px rgba(255, 129, 77, 0.5);
+            opacity: 0;
+        }
+        .splash-tagline {
+            position: absolute;
+            top: calc(100% + 22px);
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.42em;
+            text-transform: uppercase;
+            color: #94A3B8;
+            opacity: 0;
+            transition: opacity 0.7s ease, letter-spacing 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .splash-tagline.active {
+            opacity: 1;
+            letter-spacing: 0.24em;
+        }
+        .splash-skip-hint {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(148, 163, 184, 0.55);
+            transition: opacity 0.3s ease;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -159,15 +323,47 @@
 </head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white">
 
+    <!-- Forge-Style "VIP." Intro Splash -->
+    <div id="vipSplash" aria-hidden="true" title="Click or press any key to skip">
+        <div id="splashBackdrop" class="splash-backdrop"></div>
+        <div id="splashHeat" class="splash-heat"></div>
+        <div id="splashStage" class="relative flex flex-col items-center">
+            <div id="splashWord" class="splash-word text-white">
+                <span id="splashAnvil" class="splash-anvil"></span>
+                <span class="splash-letter-wrap">
+                    <span class="splash-letter" data-strike="0">V</span>
+                    <span class="splash-flash" data-flash="0"></span>
+                    <span class="splash-spark-origin" data-sparks="0"></span>
+                </span>
+                <span class="splash-letter-wrap">
+                    <span class="splash-letter" data-strike="1">I</span>
+                    <span class="splash-flash" data-flash="1"></span>
+                    <span class="splash-spark-origin" data-sparks="1"></span>
+                </span>
+                <span class="splash-letter-wrap">
+                    <span class="splash-letter" data-strike="2">P</span>
+                    <span class="splash-flash" data-flash="2"></span>
+                    <span class="splash-spark-origin" data-sparks="2"></span>
+                </span>
+                <span class="splash-letter-wrap">
+                    <span id="splashDot" class="splash-letter vip-ember">.</span>
+                    <span class="splash-spark-origin" data-sparks="dot"></span>
+                </span>
+            </div>
+            <p id="splashTagline" class="splash-tagline">VIP TECH CREATIONS • MSME STUDIO</p>
+        </div>
+        <div id="splashSkipHint" class="splash-skip-hint">Tap anywhere to skip</div>
+    </div>
+
     <!-- Sticky Modern Glassmorphism Navbar -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
                 <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-lg shadow-indigo-500/20">
+                    <div id="navVipBadge" class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-lg shadow-indigo-500/20">
                         <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center group-hover:bg-transparent transition-colors">
-                            <span class="font-display font-bold text-lg tracking-wider text-white">VIP</span>
+                            <span class="font-display font-bold text-lg tracking-wider text-white">VIP<span class="vip-ember">.</span></span>
                         </div>
                     </div>
                     <div>
@@ -198,7 +394,7 @@
                         <i class="fa-brands fa-youtube text-rose-500 text-sm"></i>
                         <span>YouTube</span>
                     </a>
-                    <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-medium text-sm shadow-lg shadow-indigo-600/25 transition-all transform active:scale-95">
+                    <button onclick="openContactModal()" class="vip-sheen hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-medium text-sm shadow-lg shadow-indigo-600/25 transition-all transform active:scale-95">
                         <i class="fa-regular fa-paper-plane text-xs"></i>
                         <span>Contact Us</span>
                     </button>
@@ -251,7 +447,7 @@
 
             <!-- Main Futuristic Heading -->
             <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight max-w-5xl mx-auto leading-[1.12] mb-6">
-                Building Next-Gen <span class="gradient-text">AI EdTech & Utility</span> Platforms
+                Building Next-Gen <span class="gradient-text">AI EdTech &amp; Utility</span> Platforms
             </h1>
 
             <!-- Subtitle -->
@@ -261,7 +457,7 @@
 
             <!-- Hero CTA Buttons -->
             <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 mb-16">
-                <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-indigo-50 font-semibold text-base shadow-xl shadow-white/10 transition-all transform hover:-translate-y-0.5">
+                <a href="#projects" class="vip-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-indigo-50 font-semibold text-base shadow-xl shadow-white/10 transition-all transform hover:-translate-y-0.5">
                     <i class="fa-solid fa-rocket text-indigo-600"></i>
                     <span>Explore All 9 Projects</span>
                 </a>
@@ -281,7 +477,7 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
                 <div class="glass-card rounded-2xl p-5 text-center">
                     <div class="font-display text-2xl sm:text-3xl font-bold text-cyan-400 mb-1">8</div>
-                    <div class="text-xs sm:text-sm text-slate-400">Live Web & AI Platforms</div>
+                    <div class="text-xs sm:text-sm text-slate-400">Live Web &amp; AI Platforms</div>
                 </div>
                 <div class="glass-card rounded-2xl p-5 text-center">
                     <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mb-1">1</div>
@@ -309,7 +505,7 @@
                         <i class="fa-solid fa-cubes"></i> Official Live Ecosystem • viptechcreations.github.io
                     </div>
                     <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
-                        Web & AI Platforms & Mobile App
+                        Web &amp; AI Platforms &amp; Mobile App
                     </h2>
                 </div>
 
@@ -319,7 +515,7 @@
                         All Projects (9)
                     </button>
                     <button onclick="filterProjects('web')" id="tab-web" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-globe mr-1.5 text-cyan-400"></i>Web & AI Platforms (8)
+                        <i class="fa-solid fa-globe mr-1.5 text-cyan-400"></i>Web &amp; AI Platforms (8)
                     </button>
                     <button onclick="filterProjects('app')" id="tab-app" class="filter-btn px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
                         <i class="fa-brands fa-android mr-1.5 text-emerald-400"></i>Mobile Apps (1)
@@ -339,10 +535,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <div class="text-cyan-400 font-semibold text-sm uppercase tracking-wider mb-2">
-                    <i class="fa-solid fa-tower-broadcast mr-1"></i> Official Hubs & Community
+                    <i class="fa-solid fa-tower-broadcast mr-1"></i> Official Hubs &amp; Community
                 </div>
                 <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">
-                    Official Channels & Open Repositories
+                    Official Channels &amp; Open Repositories
                 </h2>
                 <p class="text-slate-400 text-sm sm:text-base">
                     Connect with VIP Tech Creations on GitHub, Instagram, and YouTube, or explore our specialized competitive exam learning communities.
@@ -446,7 +642,7 @@
                         <div class="relative mb-6">
                             <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-amber-400 p-1 shadow-2xl shadow-indigo-500/30">
                                 <div class="w-full h-full bg-slate-950 rounded-[22px] flex flex-col items-center justify-center">
-                                    <span class="font-display font-bold text-3xl sm:text-4xl text-white tracking-wider">VIP</span>
+                                    <span class="font-display font-bold text-3xl sm:text-4xl text-white tracking-wider">VIP<span class="vip-ember">.</span></span>
                                     <span class="text-[10px] font-bold tracking-widest uppercase text-indigo-400 mt-1">Tech Studio</span>
                                 </div>
                             </div>
@@ -456,7 +652,7 @@
                         </div>
 
                         <div class="text-xs font-semibold uppercase tracking-widest text-indigo-400 mb-1">
-                            Official Software & EdTech Studio
+                            Official Software &amp; EdTech Studio
                         </div>
                         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
                             VIP Tech Creations
@@ -468,7 +664,7 @@
                         <!-- Quick Badges -->
                         <div class="flex flex-wrap justify-center lg:justify-start gap-2">
                             <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-                                <i class="fa-solid fa-code text-indigo-400 mr-1.5"></i>Full-Stack Web & App Studio
+                                <i class="fa-solid fa-code text-indigo-400 mr-1.5"></i>Full-Stack Web &amp; App Studio
                             </span>
                             <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
                                 <i class="fa-brands fa-github text-cyan-400 mr-1.5"></i>@viptechcreations
@@ -482,21 +678,21 @@
                     <!-- Tech Stack & Official MSME Credential Card Column -->
                     <div class="lg:col-span-7 space-y-6">
                         <h3 class="font-display text-xl font-bold text-white border-b border-slate-800 pb-3">
-                            Core Technology Stack & Official MSME Credentials
+                            Core Technology Stack &amp; Official MSME Credentials
                         </h3>
 
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                             <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
                                 <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-400"></i>
                                 <div>
-                                    <div class="font-semibold text-white text-sm">Flutter & Dart</div>
+                                    <div class="font-semibold text-white text-sm">Flutter &amp; Dart</div>
                                     <div class="text-xs text-slate-400">Android Apps</div>
                                 </div>
                             </div>
                             <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
                                 <i class="fa-brands fa-html5 text-2xl text-orange-400"></i>
                                 <div>
-                                    <div class="font-semibold text-white text-sm">HTML5 & JS</div>
+                                    <div class="font-semibold text-white text-sm">HTML5 &amp; JS</div>
                                     <div class="text-xs text-slate-400">Interactive Web</div>
                                 </div>
                             </div>
@@ -511,7 +707,7 @@
                                 <i class="fa-solid fa-fire text-2xl text-amber-400"></i>
                                 <div>
                                     <div class="font-semibold text-white text-sm">Firebase</div>
-                                    <div class="text-xs text-slate-400">Cloud & Realtime</div>
+                                    <div class="text-xs text-slate-400">Cloud &amp; Realtime</div>
                                 </div>
                             </div>
                             <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/90 flex items-center gap-3.5">
@@ -525,7 +721,7 @@
                                 <i class="fa-solid fa-store text-2xl text-emerald-400"></i>
                                 <div>
                                     <div class="font-semibold text-white text-sm">App Publishing</div>
-                                    <div class="text-xs text-slate-400">Amazon & Uptodown</div>
+                                    <div class="text-xs text-slate-400">Amazon &amp; Uptodown</div>
                                 </div>
                             </div>
                         </div>
@@ -555,7 +751,7 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                 <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">Enterprise Name & Type</span>
+                                    <span class="text-slate-400 block mb-0.5">Enterprise Name &amp; Type</span>
                                     <span class="text-slate-200 font-semibold">VIP Tech Creations • Micro Enterprise</span>
                                 </div>
                                 <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
@@ -564,10 +760,10 @@
                                 </div>
                                 <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
                                     <span class="text-slate-400 block mb-0.5">Activity Classification</span>
-                                    <span class="text-slate-200 font-semibold">NIC 62011 - Computer Programming & EdTech Services</span>
+                                    <span class="text-slate-200 font-semibold">NIC 62011 - Computer Programming &amp; EdTech Services</span>
                                 </div>
                                 <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                                    <span class="text-slate-400 block mb-0.5">State & URN</span>
+                                    <span class="text-slate-400 block mb-0.5">State &amp; URN</span>
                                     <span class="text-amber-300 font-mono font-semibold">Uttar Pradesh - UP-01 • UDYAM-UP-01-0220047</span>
                                 </div>
                             </div>
@@ -587,7 +783,7 @@
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shadow-md shadow-indigo-500/20">
                             <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-                                <span class="font-display font-bold text-base tracking-wider text-white">VIP</span>
+                                <span class="font-display font-bold text-base tracking-wider text-white">VIP<span class="vip-ember">.</span></span>
                             </div>
                         </div>
                         <span class="font-display font-bold text-lg text-white">VIP Tech Creations</span>
@@ -617,18 +813,18 @@
                         <li>
                             <button onclick="openProjectModal('super-speedo')" class="hover:text-emerald-400 transition-colors flex items-center gap-2 text-left">
                                 <i class="fa-brands fa-android text-emerald-400"></i>
-                                <span>Super Speedo (Amazon Appstore & Uptodown)</span>
+                                <span>Super Speedo (Amazon Appstore &amp; Uptodown)</span>
                             </button>
                         </li>
                     </ul>
                     <div class="mt-4 p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400">
-                        Published officially under <strong class="text-slate-200">VIP Tech Creations (VIP Creation)</strong> on Amazon Appstore & Uptodown.
+                        Published officially under <strong class="text-slate-200">VIP Tech Creations (VIP Creation)</strong> on Amazon Appstore &amp; Uptodown.
                     </div>
                 </div>
 
                 <!-- Col 3: Web & AI Platforms -->
                 <div>
-                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Live Web & AI Platforms (8)</h4>
+                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Live Web &amp; AI Platforms (8)</h4>
                     <ul class="space-y-2 text-xs">
                         <li>
                             <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition-colors font-medium text-indigo-300 flex items-center gap-1.5">
@@ -683,7 +879,7 @@
 
                 <!-- Col 4: Official Channels & Connect -->
                 <div>
-                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Official Channels & Hub</h4>
+                    <h4 class="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Official Channels &amp; Hub</h4>
                     <ul class="space-y-2.5 text-xs mb-5">
                         <li>
                             <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" class="text-rose-300 hover:text-rose-400 transition-colors flex items-center gap-2 font-medium">
@@ -772,7 +968,7 @@
                     <label class="block text-xs font-medium text-slate-300 mb-1">Message</label>
                     <textarea rows="3" required placeholder="Write your message here..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25">
+                <button type="submit" class="vip-sheen w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25">
                     Send Inquiry
                 </button>
             </form>
@@ -787,6 +983,178 @@
         // Set Current Year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
+        // ---------- Forge-Style "VIP." Splash Animation ----------
+        (function initForgeSplash() {
+            const splash = document.getElementById('vipSplash');
+            if (!splash) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reducedMotion) {
+                splash.remove();
+                return;
+            }
+
+            const backdrop = document.getElementById('splashBackdrop');
+            const heat = document.getElementById('splashHeat');
+            const stage = document.getElementById('splashStage');
+            const word = document.getElementById('splashWord');
+            const anvil = document.getElementById('splashAnvil');
+            const tagline = document.getElementById('splashTagline');
+            const skipHint = document.getElementById('splashSkipHint');
+            const navLogo = document.getElementById('navVipBadge');
+
+            const timers = [];
+            let finished = false;
+            const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+            function jolt(px) {
+                if (!stage || finished) return;
+                stage.animate(
+                    [
+                        { transform: 'translateX(0px)' },
+                        { transform: `translateX(${-px}px)` },
+                        { transform: `translateX(${px * 0.6}px)` },
+                        { transform: 'translateX(0px)' }
+                    ],
+                    { duration: 160, easing: 'ease-out' }
+                );
+            }
+
+            function emitSparks(container, count) {
+                if (!container || finished) return;
+                for (let i = 0; i < count; i++) {
+                    const spark = document.createElement('span');
+                    spark.className = 'splash-spark';
+                    const size = 2.5 + Math.random() * 2.5;
+                    spark.style.width = `${size}px`;
+                    spark.style.height = `${size}px`;
+                    container.appendChild(spark);
+
+                    const angle = -Math.PI * (0.1 + 0.8 * Math.random());
+                    const speed = 55 + Math.random() * 95;
+                    const x = Math.cos(angle) * speed;
+                    const y = Math.sin(angle) * speed;
+                    const fall = 35 + Math.random() * 55;
+                    const duration = 520 + Math.random() * 320;
+
+                    spark.animate(
+                        [
+                            { opacity: 0, transform: 'translate(0px, 0px)', offset: 0 },
+                            { opacity: 1, transform: 'translate(0px, 0px)', offset: 0.04 },
+                            { opacity: 1, transform: `translate(${x * 0.6}px, ${y * 0.6}px)`, offset: 0.42 },
+                            { opacity: 0, transform: `translate(${x}px, ${y + fall}px)`, offset: 1 }
+                        ],
+                        { duration, easing: 'ease-out', fill: 'forwards' }
+                    );
+                }
+            }
+
+            function finishSplash() {
+                if (finished) return;
+                finished = true;
+                timers.forEach(clearTimeout);
+                splash.remove();
+            }
+
+            function skipSplash() {
+                if (finished) return;
+                timers.forEach(clearTimeout);
+                backdrop.style.opacity = '0';
+                stage.style.transition = 'opacity 0.25s ease';
+                stage.style.opacity = '0';
+                skipHint.style.opacity = '0';
+                setTimeout(finishSplash, 260);
+            }
+
+            splash.addEventListener('pointerdown', skipSplash, { once: true });
+            window.addEventListener('keydown', skipSplash, { once: true });
+
+            // Start Forge Sequence
+            later(120, () => {
+                heat.classList.add('active');
+                anvil.classList.add('active');
+            });
+
+            const letters = splash.querySelectorAll('[data-strike]');
+            letters.forEach((el, idx) => {
+                const startMs = 240 + idx * 170;
+                const impactMs = startMs + 145;
+
+                later(startMs, () => {
+                    el.animate(
+                        [
+                            { opacity: 0, transform: 'translateY(-0.32em) scaleX(0.94) scaleY(1.1)', color: '#FFF6DD', textShadow: '0 0 34px rgba(255,190,120,0.95)', offset: 0 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1.14) scaleY(0.82)', color: '#FFC285', textShadow: '0 0 24px rgba(255,129,77,0.75)', offset: 0.35 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF814D', textShadow: '0 0 10px rgba(255,129,77,0.3)', offset: 0.65 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#F8FAFC', textShadow: '0 0 0px rgba(255,129,77,0)', offset: 1 }
+                        ],
+                        { duration: 950, easing: 'ease-out', fill: 'forwards' }
+                    );
+                });
+
+                later(impactMs, () => {
+                    jolt(2.5);
+                    const flash = splash.querySelector(`[data-flash="${idx}"]`);
+                    if (flash) {
+                        flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 420 });
+                    }
+                    emitSparks(splash.querySelector(`[data-sparks="${idx}"]`), 9);
+                });
+            });
+
+            // Molten Dot Drop
+            const dotStart = 240 + letters.length * 170 + 80;
+            const dotImpact = dotStart + 320;
+            const dotEl = document.getElementById('splashDot');
+
+            later(dotStart, () => {
+                dotEl.animate(
+                    [
+                        { opacity: 0, transform: 'translateY(-1.4em)', offset: 0 },
+                        { opacity: 1, transform: 'translateY(-1.2em)', offset: 0.08 },
+                        { opacity: 1, transform: 'translateY(0em)', offset: 0.72 },
+                        { opacity: 1, transform: 'translateY(-0.07em)', offset: 0.86 },
+                        { opacity: 1, transform: 'translateY(0em)', offset: 1 }
+                    ],
+                    { duration: 460, easing: 'ease-in', fill: 'forwards' }
+                );
+            });
+
+            later(dotImpact, () => {
+                jolt(4);
+                emitSparks(splash.querySelector('[data-sparks="dot"]'), 16);
+                tagline.classList.add('active');
+            });
+
+            // Handoff: Fly wordmark to Navbar VIP badge & fade backdrop
+            later(dotImpact + 650, () => {
+                if (finished) return;
+                heat.classList.remove('active');
+                tagline.style.opacity = '0';
+                skipHint.style.opacity = '0';
+                anvil.style.opacity = '0';
+                backdrop.style.opacity = '0';
+
+                if (navLogo && word) {
+                    const from = word.getBoundingClientRect();
+                    const to = navLogo.getBoundingClientRect();
+                    const scale = Math.max(0.18, to.height / from.height);
+                    const dx = to.left - from.left;
+                    const dy = to.top - from.top;
+
+                    word.animate(
+                        [
+                            { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+                            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0.1 }
+                        ],
+                        { duration: 750, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
+                    ).onfinish = finishSplash;
+                } else {
+                    later(700, finishSplash);
+                }
+            });
+        })();
+
         // Official VIP Brand Logo Generator (512x512 PNG for Google Search Favicon)
         function downloadOfficialVipLogo() {
             const canvas = document.createElement('canvas');
@@ -794,7 +1162,6 @@
             canvas.height = 512;
             const ctx = canvas.getContext('2d');
 
-            // Outer Gradient Rounded Box (Matches Navbar VIP Icon)
             const grad = ctx.createLinearGradient(0, 0, 512, 512);
             grad.addColorStop(0, '#4F46E5');
             grad.addColorStop(0.5, '#6366F1');
@@ -805,20 +1172,17 @@
             ctx.roundRect(0, 0, 512, 512, 115);
             ctx.fill();
 
-            // Inner Dark Slate Box
             ctx.fillStyle = '#07090E';
             ctx.beginPath();
             ctx.roundRect(22, 22, 468, 468, 96);
             ctx.fill();
 
-            // Bold "VIP" Typography
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 185px "Space Grotesk", Arial, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('VIP', 256, 268);
 
-            // Download as favicon.png
             const link = document.createElement('a');
             link.download = 'favicon.png';
             link.href = canvas.toDataURL('image/png');
