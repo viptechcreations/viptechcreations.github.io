@@ -19,12 +19,12 @@
     <link rel="shortcut icon" type="image/png" href="https://viptechcreations.github.io/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="https://viptechcreations.github.io/favicon.png">
 
-    <!-- Open Graph / Social Media Meta Tags -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://viptechcreations.github.io/">
     <meta property="og:site_name" content="VIP Tech Creations">
     <meta property="og:title" content="VIP Tech Creations | Official Website & AI EdTech Ecosystem">
-    <meta property="og:description" content="Govt. of India MSME Registered Enterprise (UDYAM-UP-01-0220047). Explore live AI-powered EdTech platforms, GS Master, Math Master, government exam utilities, and Android apps engineered by VIP Tech Creations.">
+    <meta property="og:description" content="Govt. of India MSME Registered Enterprise (UDYAM-UP-01-0220047). Explore live AI-powered EdTech platforms, GS Master, Math Master, government exam utilities, and Android apps.">
     <meta property="og:image" content="https://viptechcreations.github.io/favicon.png">
 
     <!-- Structured Data (JSON-LD) -->
@@ -93,25 +93,20 @@
                         sans: ['Inter', 'sans-serif'],
                         display: ['Space Grotesk', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        crimson: {
-                            DEFAULT: '#FF1E38',
-                            glow: '#FF3B5C',
-                            dark: '#990F22'
-                        }
                     }
                 }
             }
         }
     </script>
 
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
     <style>
         :root {
             --bg-black: #050507;
-            --card-bg: rgba(14, 14, 18, 0.82);
             --crimson: #FF1E38;
-            --crimson-soft: rgba(255, 30, 56, 0.16);
         }
 
         body {
@@ -138,66 +133,72 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        /* Red Neon Slash Hero Beams */
+        /* Red Neon Slash Hero Beams with Pulse */
         .hero-slash-1 {
             position: absolute;
-            width: 140vw;
-            height: 2px;
-            top: 26%;
-            left: -20vw;
-            background: linear-gradient(90deg, transparent 5%, rgba(255, 30, 56, 0.9) 35%, #FF6B7F 50%, rgba(255, 30, 56, 0.9) 65%, transparent 95%);
+            width: 150vw;
+            height: 2.5px;
+            top: 28%;
+            left: -25vw;
+            background: linear-gradient(90deg, transparent 5%, rgba(255, 30, 56, 0.95) 35%, #FF8A99 50%, rgba(255, 30, 56, 0.95) 65%, transparent 95%);
             transform: rotate(-16deg);
-            box-shadow: 0 0 28px 6px rgba(255, 30, 56, 0.55), 0 0 70px 14px rgba(255, 30, 56, 0.25);
+            box-shadow: 0 0 32px 8px rgba(255, 30, 56, 0.6), 0 0 85px 18px rgba(255, 30, 56, 0.28);
             pointer-events: none;
-            opacity: 0.85;
+            animation: slashPulse 4.5s ease-in-out infinite alternate;
         }
         .hero-slash-2 {
             position: absolute;
-            width: 140vw;
-            height: 1.5px;
+            width: 150vw;
+            height: 2px;
             top: 58%;
-            left: -20vw;
-            background: linear-gradient(90deg, transparent 10%, rgba(255, 30, 56, 0.75) 45%, rgba(255, 110, 128, 0.85) 55%, transparent 90%);
-            transform: rotate(12deg);
-            box-shadow: 0 0 24px 4px rgba(255, 30, 56, 0.45);
+            left: -25vw;
+            background: linear-gradient(90deg, transparent 10%, rgba(255, 30, 56, 0.85) 45%, #FF8A99 55%, transparent 90%);
+            transform: rotate(13deg);
+            box-shadow: 0 0 28px 6px rgba(255, 30, 56, 0.5);
             pointer-events: none;
-            opacity: 0.65;
+            animation: slashPulse 5.5s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes slashPulse {
+            0% { opacity: 0.55; filter: brightness(0.9); }
+            100% { opacity: 1; filter: brightness(1.25); }
         }
         .hero-radial-red {
-            background:
-                radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.18) 0%, rgba(255, 30, 56, 0.04) 40%, transparent 72%);
+            background: radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.22) 0%, rgba(255, 30, 56, 0.05) 42%, transparent 72%);
         }
 
-        /* Dark Bento Glass Card */
+        /* Dark Bento Glass Card with 3D Perspective */
         .bento-card {
-            background: linear-gradient(155deg, rgba(20, 20, 26, 0.88), rgba(9, 9, 12, 0.95));
+            background: linear-gradient(155deg, rgba(22, 22, 28, 0.9), rgba(9, 9, 12, 0.96));
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+            transform-style: preserve-3d;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .bento-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(255, 30, 56, 0.55);
-            box-shadow: 0 22px 45px -16px rgba(255, 30, 56, 0.28);
+            border-color: rgba(255, 30, 56, 0.6);
+            box-shadow: 0 22px 48px -14px rgba(255, 30, 56, 0.32);
         }
 
         /* Red Neon Button */
         .btn-crimson {
             background: linear-gradient(135deg, #FF1E38 0%, #D90B26 100%);
-            box-shadow: 0 0 24px -4px rgba(255, 30, 56, 0.6);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 24px -4px rgba(255, 30, 56, 0.65);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .btn-crimson:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 34px -2px rgba(255, 30, 56, 0.85);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 36px 0px rgba(255, 30, 56, 0.9);
         }
 
-        /* Glowing Contact Box */
-        .contact-glow-box {
-            background: linear-gradient(160deg, rgba(18, 12, 15, 0.92), rgba(8, 8, 11, 0.96));
-            border: 1px solid rgba(255, 30, 56, 0.4);
-            box-shadow: 0 0 60px -20px rgba(255, 30, 56, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        /* Swinging Lanyard ID Card (Like Video 00:10-00:12) */
+        .lanyard-swing {
+            transform-origin: top center;
+            animation: pendulumSwing 4.8s ease-in-out infinite;
+        }
+        @keyframes pendulumSwing {
+            0%, 100% { transform: rotate(-2.8deg); }
+            50% { transform: rotate(2.8deg); }
         }
 
         /* Accordion Service Row */
@@ -206,8 +207,8 @@
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .service-row:hover {
-            background-color: rgba(255, 30, 56, 0.04);
-            border-color: rgba(255, 30, 56, 0.35);
+            background-color: rgba(255, 30, 56, 0.05);
+            border-color: rgba(255, 30, 56, 0.4);
         }
         .service-body {
             max-height: 0;
@@ -216,7 +217,7 @@
             opacity: 0;
         }
         .service-row.open .service-body {
-            max-height: 220px;
+            max-height: 200px;
             opacity: 1;
         }
         .service-row.open .service-plus {
@@ -224,7 +225,35 @@
             color: #FF1E38;
         }
 
-        /* ---------- Crimson Red Neon Forge Splash Screen ---------- */
+        /* Infinite Toolkit Marquee (Like Video 00:16-00:17) */
+        @keyframes toolkitMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-toolkit-marquee {
+            display: flex;
+            width: max-content;
+            animation: toolkitMarquee 22s linear infinite;
+        }
+        .animate-toolkit-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Glowing Skill Bar */
+        .skill-bar-fill {
+            width: 0%;
+            background: linear-gradient(90deg, #990F22 0%, #FF1E38 65%, #FF7A8C 100%);
+            box-shadow: 0 0 14px rgba(255, 30, 56, 0.7);
+        }
+
+        /* Glowing Contact Box */
+        .contact-glow-box {
+            background: linear-gradient(160deg, rgba(18, 10, 14, 0.94), rgba(8, 8, 11, 0.98));
+            border: 1px solid rgba(255, 30, 56, 0.45);
+            box-shadow: 0 0 65px -18px rgba(255, 30, 56, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* ---------- Crimson Red Neon Forge Splash Screen (UNCHANGED) ---------- */
         #vipSplash {
             position: fixed;
             inset: 0;
@@ -256,10 +285,7 @@
             transition: opacity 0.9s ease, transform 1.1s ease;
             pointer-events: none;
         }
-        .splash-heat.active {
-            opacity: 1;
-            transform: scale(1);
-        }
+        .splash-heat.active { opacity: 1; transform: scale(1); }
         .splash-word {
             position: relative;
             display: flex;
@@ -284,23 +310,10 @@
             transform: scaleX(0.3);
             transition: opacity 0.6s ease, transform 0.7s ease;
         }
-        .splash-anvil.active {
-            opacity: 1;
-            transform: scaleX(1);
-        }
-        .splash-letter-wrap {
-            position: relative;
-            display: inline-block;
-        }
-        .splash-letter {
-            display: inline-block;
-            opacity: 0;
-            transform-origin: bottom center;
-        }
-        .splash-space {
-            display: inline-block;
-            width: 0.28em;
-        }
+        .splash-anvil.active { opacity: 1; transform: scaleX(1); }
+        .splash-letter-wrap { position: relative; display: inline-block; }
+        .splash-letter { display: inline-block; opacity: 0; transform-origin: bottom center; }
+        .splash-space { display: inline-block; width: 0.28em; }
         .splash-flash {
             position: absolute;
             left: -30%;
@@ -312,14 +325,7 @@
             opacity: 0;
             pointer-events: none;
         }
-        .splash-spark-origin {
-            position: absolute;
-            bottom: 0.08em;
-            left: 50%;
-            width: 0;
-            height: 0;
-            pointer-events: none;
-        }
+        .splash-spark-origin { position: absolute; bottom: 0.08em; left: 50%; width: 0; height: 0; pointer-events: none; }
         .splash-spark {
             position: absolute;
             border-radius: 9999px;
@@ -341,10 +347,7 @@
             opacity: 0;
             transition: opacity 0.75s ease, letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .splash-tagline.active {
-            opacity: 1;
-            letter-spacing: 0.22em;
-        }
+        .splash-tagline.active { opacity: 1; letter-spacing: 0.22em; }
         .splash-skip-hint {
             position: fixed;
             bottom: 24px;
@@ -367,7 +370,7 @@
 </head>
 <body class="antialiased selection:bg-[#FF1E38] selection:text-white">
 
-    <!-- Floating Red/White Embers Background -->
+    <!-- Floating Red/White Glowing Embers Background -->
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
     <!-- Crimson Red Neon Forge Splash Screen -->
@@ -383,11 +386,10 @@
         <div id="splashSkipHint" class="splash-skip-hint">Tap anywhere to skip</div>
     </div>
 
-    <!-- Sticky Black & Crimson Navbar -->
+    <!-- Sticky Navbar -->
     <header class="fixed top-0 left-0 right-0 z-50 neon-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo -->
                 <a href="#home" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF1E38] to-[#7F091A] p-[1px] shadow-lg shadow-[#FF1E38]/30">
                         <div class="w-full h-full bg-[#050507] rounded-[11px] flex items-center justify-center group-hover:bg-transparent transition-colors">
@@ -402,16 +404,15 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center space-x-8 text-xs font-mono uppercase tracking-widest text-zinc-400">
                     <a href="#home" class="hover:text-white transition-colors">Home</a>
                     <a href="#projects" onclick="filterProjects('all')" class="hover:text-white transition-colors">Projects</a>
-                    <a href="#services" class="hover:text-white transition-colors">Capabilities</a>
-                    <a href="#channels" class="hover:text-white transition-colors">Channels</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#skills" class="hover:text-white transition-colors">Skills</a>
                     <a href="#contact" class="hover:text-[#FF1E38] transition-colors">Contact</a>
                 </nav>
 
-                <!-- CTA & Mobile Toggle -->
                 <div class="flex items-center gap-3">
                     <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-crimson text-white font-semibold text-xs uppercase tracking-wider">
                         <span>ExamCracker AI</span>
@@ -424,12 +425,12 @@
             </div>
         </div>
 
-        <!-- Mobile Menu -->
         <div id="mobileMenu" class="hidden md:hidden bg-[#07070A]/98 border-b border-zinc-800 px-4 pt-3 pb-6 space-y-2">
             <a href="#home" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Home</a>
             <a href="#projects" onclick="filterProjects('all')" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">All Projects (9)</a>
-            <a href="#services" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Capabilities &amp; Toolkit</a>
-            <a href="#channels" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Official Channels</a>
+            <a href="#about" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">About Studio</a>
+            <a href="#services" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Services</a>
+            <a href="#skills" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Skills &amp; Toolkit</a>
             <a href="#contact" class="block px-4 py-2.5 rounded-lg text-[#FF1E38] hover:bg-zinc-900 text-sm font-semibold">Contact Us</a>
         </div>
     </header>
@@ -438,14 +439,12 @@
 
         <!-- 1. RED NEON SLASH HERO SECTION -->
         <section id="home" class="relative min-h-screen flex flex-col justify-center pt-28 pb-16 hero-radial-red overflow-hidden">
-            <!-- Glowing Red Diagonal Slashes -->
-            <div class="hero-slash-1" aria-hidden="true"></div>
-            <div class="hero-slash-2" aria-hidden="true"></div>
+            <div id="heroSlash1" class="hero-slash-1" aria-hidden="true"></div>
+            <div id="heroSlash2" class="hero-slash-2" aria-hidden="true"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
                 <div class="max-w-4xl mx-auto text-center">
-                    <!-- MSME Status Pill -->
-                    <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-zinc-950/90 border border-[#FF1E38]/40 text-xs font-mono text-zinc-300 mb-8 shadow-lg shadow-[#FF1E38]/10">
+                    <div class="hero-anim inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-zinc-950/90 border border-[#FF1E38]/40 text-xs font-mono text-zinc-300 mb-8 shadow-lg shadow-[#FF1E38]/15">
                         <span class="w-2 h-2 rounded-full bg-[#FF1E38] animate-ping"></span>
                         <span class="text-white font-semibold">GOVT. OF INDIA MSME REGISTERED</span>
                         <span class="text-zinc-600">•</span>
@@ -455,17 +454,15 @@
                         </button>
                     </div>
 
-                    <!-- Bold Cinematic Headline -->
-                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.02] text-white mb-6 uppercase">
+                    <h1 class="hero-anim font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.02] text-white mb-6 uppercase">
                         Forging <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF1E38] via-[#FF5E73] to-white">Next-Gen</span><br>AI EdTech
                     </h1>
 
-                    <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                    <p class="hero-anim text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
                         Official studio of <strong class="text-white">VIP Tech Creations</strong>. Engineering AI-powered mock platforms, Master revision apps (GS, Math, Vocab), Sarkari exam utilities, and the flagship <strong class="text-white">Super Speedo</strong> Android app.
                     </p>
 
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                         <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full btn-crimson text-white font-bold text-sm uppercase tracking-wider">
                             <span>Explore 9 Projects</span>
                             <i class="fa-solid fa-arrow-down text-xs"></i>
@@ -476,18 +473,24 @@
                         </a>
                     </div>
 
-                    <!-- BrandForge-Style Stats Strip -->
-                    <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-zinc-800/80">
-                        <div class="text-center">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">08<span class="text-[#FF1E38]">+</span></div>
+                    <!-- Animated Stats Strip (Like Video 00:05) -->
+                    <div id="statsStrip" class="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-zinc-800/80">
+                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
+                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+                                <span class="stat-num" data-target="8">0</span><span class="text-[#FF1E38]">+</span>
+                            </div>
                             <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Web &amp; AI Suites</div>
                         </div>
-                        <div class="text-center border-x border-zinc-800/80">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">01</div>
+                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
+                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+                                <span class="stat-num" data-target="1">0</span>
+                            </div>
                             <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">Android App</div>
                         </div>
-                        <div class="text-center">
-                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">100<span class="text-[#FF1E38]">%</span></div>
+                        <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
+                            <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+                                <span class="stat-num" data-target="100">0</span><span class="text-[#FF1E38]">%</span>
+                            </div>
                             <div class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-zinc-500 mt-1">MSME Verified</div>
                         </div>
                     </div>
@@ -495,18 +498,17 @@
             </div>
         </section>
 
-        <!-- 2. BENTO PROJECTS GRID -->
+        <!-- 2. 3D ZOOM-POP BENTO PROJECTS GRID (Like Video 00:07-00:09) -->
         <section id="projects" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="reveal-header flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div>
                         <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// LIVE ECOSYSTEM</p>
-                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                            Selected Platforms
+                        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
+                            Platforms<span class="text-[#FF1E38]">.</span>
                         </h2>
                     </div>
 
-                    <!-- Filter Pills -->
                     <div class="inline-flex flex-wrap p-1.5 rounded-full bg-zinc-950 border border-zinc-800 gap-1 self-start md:self-auto">
                         <button onclick="filterProjects('all')" id="tab-all" class="filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-[#FF1E38] text-white font-bold">
                             All (9)
@@ -520,24 +522,84 @@
                     </div>
                 </div>
 
-                <!-- Dynamic Bento Grid -->
-                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <!-- Dynamic 3D Pop-In Grid -->
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="perspective: 1200px;"></div>
             </div>
         </section>
 
-        <!-- 3. SERVICES / CAPABILITIES ACCORDION & GLOWING TOOLKIT STRIP -->
-        <section id="services" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40">
+        <!-- 3. ABOUT STUDIO WITH SWINGING LANYARD ID CARD (Like Video 00:10-00:12) -->
+        <section id="about" class="py-24 relative border-t border-zinc-900 bg-zinc-950/35 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-14">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-7 about-left space-y-6">
+                        <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38]">// ABOUT THE STUDIO</p>
+                        <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white uppercase leading-tight">
+                            About <span class="text-[#FF1E38]">VIP Tech</span> Creations
+                        </h2>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            <strong class="text-white">VIP Tech Creations</strong> is a Government of India MSME-registered digital product studio engineered for competitive exam aspirants across India. From AI-driven mock tests on <strong class="text-white">ExamCracker</strong> to rapid revision Master suites (GS, Math, Vocab) and privacy-first Sarkari tools, every product is crafted for speed and clarity.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-black/60 border border-zinc-800/90">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C] block mb-1">MSME Registration</span>
+                                <span class="font-mono text-sm font-bold text-white">UDYAM-UP-01-0220047</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/60 border border-zinc-800/90">
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C] block mb-1">NIC Classification</span>
+                                <span class="text-sm font-semibold text-zinc-200">62011 • EdTech &amp; Software</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Hanging / Swinging Studio ID Card -->
+                    <div class="lg:col-span-5 flex justify-center about-right">
+                        <div class="relative flex flex-col items-center">
+                            <!-- Top Anchor Pin -->
+                            <div class="w-4 h-4 rounded-full bg-zinc-800 border-2 border-[#FF1E38] shadow-[0_0_12px_#FF1E38] z-20"></div>
+                            <!-- Swinging Lanyard + Card -->
+                            <div class="lanyard-swing flex flex-col items-center -mt-1">
+                                <div class="w-[2px] h-14 bg-gradient-to-b from-[#FF1E38] to-zinc-700"></div>
+                                <div class="w-72 sm:w-80 rounded-3xl p-6 bg-gradient-to-b from-[#161014] to-[#08080B] border border-[#FF1E38]/45 shadow-[0_25px_60px_-15px_rgba(255,30,56,0.35)] relative overflow-hidden">
+                                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FF1E38] to-transparent"></div>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">OFFICIAL PASS</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-[#FF1E38]/20 text-[#FF3B5C] border border-[#FF1E38]/40 text-[10px] font-mono font-bold">VERIFIED</span>
+                                    </div>
+                                    <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-[#FF1E38] to-[#7F091A] p-[2px] mb-5 shadow-lg shadow-[#FF1E38]/30">
+                                        <div class="w-full h-full bg-[#050507] rounded-[14px] flex flex-col items-center justify-center">
+                                            <span class="font-display font-extrabold text-3xl text-white tracking-wider">VIP</span>
+                                            <span class="text-[9px] font-mono tracking-widest text-[#FF3B5C] uppercase mt-0.5">STUDIO</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <h3 class="font-display text-xl font-bold text-white">VIP Tech Creations</h3>
+                                        <p class="text-xs font-mono text-zinc-400 mt-1">AI EdTech &amp; App Studio</p>
+                                        <div class="mt-4 pt-4 border-t border-zinc-800/90 flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                                            <span>UP-01 • INDIA</span>
+                                            <span class="text-white">UDYAM-UP-01-0220047</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. STAGGERED SERVICES ACCORDION (Like Video 00:13-00:15) -->
+        <section id="services" class="py-24 relative border-t border-zinc-900">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal-header text-center mb-14">
                     <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// WHAT WE BUILD</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                        Studio Capabilities
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
+                        Services<span class="text-[#FF1E38]">.</span>
                     </h2>
                 </div>
 
-                <!-- Expandable Service Rows -->
-                <div class="border-t border-zinc-800/80 mb-16">
-                    <div class="service-row open py-6 px-4 cursor-pointer" onclick="toggleService(this)">
+                <div class="border-t border-zinc-800/80">
+                    <div class="service-row service-anim open py-6 px-4 cursor-pointer" onclick="toggleService(this)">
                         <div class="flex items-center justify-between gap-4">
                             <div class="flex items-center gap-6">
                                 <span class="font-mono text-xs text-[#FF1E38]">01</span>
@@ -552,7 +614,7 @@
                         </div>
                     </div>
 
-                    <div class="service-row py-6 px-4 cursor-pointer" onclick="toggleService(this)">
+                    <div class="service-row service-anim py-6 px-4 cursor-pointer" onclick="toggleService(this)">
                         <div class="flex items-center justify-between gap-4">
                             <div class="flex items-center gap-6">
                                 <span class="font-mono text-xs text-[#FF1E38]">02</span>
@@ -567,7 +629,7 @@
                         </div>
                     </div>
 
-                    <div class="service-row py-6 px-4 cursor-pointer" onclick="toggleService(this)">
+                    <div class="service-row service-anim py-6 px-4 cursor-pointer" onclick="toggleService(this)">
                         <div class="flex items-center justify-between gap-4">
                             <div class="flex items-center gap-6">
                                 <span class="font-mono text-xs text-[#FF1E38]">03</span>
@@ -582,54 +644,101 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Glowing Toolkit Strip -->
-                <div>
-                    <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-500 mb-5 text-center">CORE ENGINEERING TOOLKIT</p>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>
-                            <span class="text-xs font-semibold text-zinc-200">Flutter &amp; Dart</span>
+        <!-- 5. ANIMATED SKILL BARS & INFINITE TOOLKIT MARQUEE (Like Video 00:16-00:17) -->
+        <section id="skills" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40 overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal-header text-center mb-14">
+                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// CORE CAPABILITIES</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
+                        Tech Skills<span class="text-[#FF1E38]">.</span>
+                    </h2>
+                </div>
+
+                <!-- 2-Column Animated Progress Bars -->
+                <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 mb-20">
+                    <div class="skill-item">
+                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                            <span class="text-white font-semibold">AI EdTech Systems</span>
+                            <span class="text-[#FF3B5C]">96%</span>
                         </div>
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-brands fa-html5 text-orange-400"></i>
-                            <span class="text-xs font-semibold text-zinc-200">HTML5 &amp; JS</span>
+                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+                            <div class="skill-bar-fill h-full rounded-full" data-width="96%"></div>
                         </div>
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-solid fa-wind text-cyan-400"></i>
-                            <span class="text-xs font-semibold text-zinc-200">Tailwind CSS</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                            <span class="text-white font-semibold">HTML5 / Tailwind / JS</span>
+                            <span class="text-[#FF3B5C]">95%</span>
                         </div>
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-solid fa-fire text-amber-400"></i>
-                            <span class="text-xs font-semibold text-zinc-200">Firebase</span>
+                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+                            <div class="skill-bar-fill h-full rounded-full" data-width="95%"></div>
                         </div>
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-solid fa-brain text-[#FF3B5C]"></i>
-                            <span class="text-xs font-semibold text-zinc-200">AI Integration</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                            <span class="text-white font-semibold">Flutter &amp; Android Apps</span>
+                            <span class="text-[#FF3B5C]">90%</span>
                         </div>
-                        <div class="bento-card px-5 py-3 rounded-2xl flex items-center gap-3">
-                            <i class="fa-brands fa-github text-white"></i>
-                            <span class="text-xs font-semibold text-zinc-200">GitHub &amp; Vercel</span>
+                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+                            <div class="skill-bar-fill h-full rounded-full" data-width="90%"></div>
                         </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="flex justify-between text-xs font-mono uppercase mb-2">
+                            <span class="text-white font-semibold">Firebase &amp; Cloud Hosting</span>
+                            <span class="text-[#FF3B5C]">92%</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+                            <div class="skill-bar-fill h-full rounded-full" data-width="92%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infinite Scrolling Toolkit Marquee -->
+            <div class="w-full overflow-hidden border-y border-zinc-800/80 bg-black/50 py-5">
+                <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 mb-4 text-center">MY TOOLKIT</p>
+                <div class="animate-toolkit-marquee gap-4">
+                    <div class="flex items-center gap-4 px-2">
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>Flutter &amp; Dart</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-400"></i>HTML5 &amp; JS</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-wind text-cyan-400"></i>Tailwind CSS</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-fire text-amber-400"></i>Firebase</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-brain text-[#FF3B5C]"></i>AI Integration</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-github text-white"></i>GitHub Pages</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-bolt text-emerald-400"></i>Vercel</span>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex items-center gap-4 px-2">
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>Flutter &amp; Dart</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-400"></i>HTML5 &amp; JS</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-wind text-cyan-400"></i>Tailwind CSS</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-fire text-amber-400"></i>Firebase</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-brain text-[#FF3B5C]"></i>AI Integration</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-github text-white"></i>GitHub Pages</span>
+                        <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-bolt text-emerald-400"></i>Vercel</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. OFFICIAL CHANNELS (SOCIAL CARDS) -->
+        <!-- 6. OFFICIAL CHANNELS (SOCIAL CARDS) -->
         <section id="channels" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
                     <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// CONNECT WITH US</p>
-                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-                        Official Channels
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight uppercase">
+                        Official Channels<span class="text-[#FF1E38]">.</span>
                     </h2>
                 </div>
 
-                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
+                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     <!-- GitHub Social Card -->
                     <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer"
-                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:ring-[#FF1E38]/60 bg-gradient-to-br from-zinc-900 to-black text-white">
+                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:ring-[#FF1E38]/60 bg-gradient-to-br from-zinc-900 to-black text-white">
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-15 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
                         </div>
@@ -644,7 +753,7 @@
 
                     <!-- Instagram Social Card -->
                     <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer"
-                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-rose-600 via-pink-700 to-zinc-950 text-white">
+                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-rose-600 via-pink-700 to-zinc-950 text-white">
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
                         </div>
@@ -659,7 +768,7 @@
 
                     <!-- YouTube Social Card -->
                     <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer"
-                       class="group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-[#FF1E38] via-red-700 to-zinc-950 text-white">
+                       class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl bg-gradient-to-br from-[#FF1E38] via-red-700 to-zinc-950 text-white">
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
                         </div>
@@ -672,101 +781,47 @@
                         </div>
                     </a>
                 </div>
-
-                <!-- Communities Strip -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-                    <div class="bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/30 flex items-center justify-center text-[#FF1E38] text-xl shrink-0">
-                                <i class="fa-solid fa-pen-nib"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display text-lg font-bold text-white">Examcracker Steno</h3>
-                                <p class="text-zinc-400 text-xs mt-0.5">Hindi Stenography (Rishi System) &amp; Typing Drills</p>
-                            </div>
-                        </div>
-                        <button onclick="openChannelPreview('Examcracker Steno')" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-200 hover:text-white border border-zinc-800 text-xs font-semibold transition-colors shrink-0">
-                            Info
-                        </button>
-                    </div>
-
-                    <div class="bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/30 flex items-center justify-center text-[#FF1E38] text-xl shrink-0">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display text-lg font-bold text-white">Reasoning Athlete</h3>
-                                <p class="text-zinc-400 text-xs mt-0.5">Analytical Reasoning &amp; Competitive Exam Discipline</p>
-                            </div>
-                        </div>
-                        <button onclick="openChannelPreview('Reasoning Athlete')" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-200 hover:text-white border border-zinc-800 text-xs font-semibold transition-colors shrink-0">
-                            Info
-                        </button>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- 5. GLOWING CONTACT CARD & MSME CREDENTIALS -->
+        <!-- 7. GLOWING CONTACT CARD (Like Video 00:18) -->
         <section id="contact" class="py-24 relative border-t border-zinc-900">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="contact-glow-box rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left Info & MSME -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div>
-                            <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// START A CONVERSATION</p>
-                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-                                Connect with VIP Tech Creations
-                            </h2>
-                            <p class="text-zinc-400 text-sm mt-3 leading-relaxed">
-                                Have feedback on our mock platforms, Master apps, or want to collaborate? Send a direct inquiry.
-                            </p>
-                        </div>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal-header text-center mb-10">
+                    <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38] mb-2">// GET IN TOUCH</p>
+                    <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white uppercase">
+                        Contact<span class="text-[#FF1E38]">.</span>
+                    </h2>
+                </div>
 
-                        <div class="p-4 rounded-2xl bg-black/60 border border-zinc-800 space-y-2 text-xs">
-                            <div class="text-[10px] font-mono uppercase tracking-widest text-[#FF3B5C]">Official MSME Credential</div>
-                            <div class="font-display font-bold text-white text-sm">VIP Tech Creations • Micro Enterprise</div>
-                            <div class="font-mono text-zinc-300">URN: <span class="text-white font-semibold">UDYAM-UP-01-0220047</span></div>
-                            <div class="text-zinc-500">NIC 62011 • Uttar Pradesh (UP-01), India</div>
-                        </div>
-
-                        <button onclick="downloadOfficialVipLogo()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 font-medium transition-colors">
-                            <i class="fa-solid fa-download text-[#FF1E38]"></i>
-                            <span>Download Official VIP Logo (favicon.png)</span>
-                        </button>
-                    </div>
-
-                    <!-- Right Contact Form -->
-                    <div class="lg:col-span-7">
-                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Your Name</label>
-                                    <input type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-black/70 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Topic</label>
-                                    <select class="w-full px-4 py-3 rounded-xl bg-black/70 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
-                                        <option>Examcracker Education (AI Mock)</option>
-                                        <option>GS Master / Math Master / Vocab Master</option>
-                                        <option>Super Speedo Android App</option>
-                                        <option>Sarkari Resizer / Lingua Officer</option>
-                                        <option>Collaboration / Inquiry</option>
-                                    </select>
-                                </div>
+                <div id="contactCard" class="contact-glow-box rounded-3xl p-8 sm:p-12">
+                    <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Your Name</label>
+                                <input type="text" required placeholder="Enter your name" class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Message</label>
-                                <textarea rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-black/70 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors"></textarea>
+                                <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Topic</label>
+                                <select class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors">
+                                    <option>Examcracker Education (AI Mock)</option>
+                                    <option>GS Master / Math Master / Vocab Master</option>
+                                    <option>Super Speedo Android App</option>
+                                    <option>Sarkari Resizer / Lingua Officer</option>
+                                    <option>Collaboration / Inquiry</option>
+                                </select>
                             </div>
-                            <button type="submit" class="w-full py-3.5 rounded-xl btn-crimson text-white font-bold text-sm uppercase tracking-wider">
-                                Send Inquiry <i class="fa-regular fa-paper-plane ml-2"></i>
-                            </button>
-                        </form>
-                        <div id="contactSuccess" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center">
-                            <i class="fa-solid fa-circle-check mr-1"></i> Thank you! Your inquiry has been logged for VIP Tech Creations.
                         </div>
+                        <div>
+                            <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Message</label>
+                            <textarea rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl btn-crimson text-white font-bold text-sm uppercase tracking-wider">
+                            Send Inquiry <i class="fa-regular fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                    <div id="contactSuccess" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs text-center">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Thank you! Your inquiry has been logged for VIP Tech Creations.
                     </div>
                 </div>
             </div>
@@ -774,16 +829,16 @@
 
     </main>
 
-    <!-- Sleek Minimalist Footer -->
+    <!-- Minimal Footer -->
     <footer class="relative z-10 bg-black border-t border-zinc-900 py-10 text-zinc-500 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="font-mono">
                 © <span id="currentYear"></span> <strong class="text-white">VIP Tech Creations</strong> • URN: <span class="text-[#FF3B5C]">UDYAM-UP-01-0220047</span>
             </div>
             <div class="flex items-center gap-5">
+                <button onclick="downloadOfficialVipLogo()" class="hover:text-white transition-colors">VIP Logo</button>
                 <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
                 <a href="http://www.youtube.com/@VIPTechCreations" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF1E38] transition-colors">YouTube</a>
-                <a href="https://www.instagram.com/viptechcreations/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors">Instagram</a>
                 <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-300 hover:text-white border border-zinc-800 flex items-center justify-center transition-colors" aria-label="Back to top">
                     <i class="fa-solid fa-arrow-up text-xs"></i>
                 </button>
@@ -791,9 +846,9 @@
         </div>
     </footer>
 
-    <!-- Interactive Project Detail Modal -->
+    <!-- Project Detail Modal -->
     <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="bento-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#FF1E38]/30 relative">
+        <div class="bento-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#FF1E38]/35 relative">
             <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -805,15 +860,22 @@
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
         // ---------- 1. Crimson Red Neon Forge Splash Screen ----------
+        let heroRevealTriggered = false;
+        function triggerHeroEntrance() {
+            if (heroRevealTriggered || typeof gsap === 'undefined') return;
+            heroRevealTriggered = true;
+            gsap.fromTo('.hero-anim',
+                { y: 36, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
+            );
+        }
+
         (function initForgeSplash() {
             const splash = document.getElementById('vipSplash');
-            if (!splash) return;
+            if (!splash) { triggerHeroEntrance(); return; }
 
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reducedMotion) {
-                splash.remove();
-                return;
-            }
+            if (reducedMotion) { splash.remove(); triggerHeroEntrance(); return; }
 
             const backdrop = document.getElementById('splashBackdrop');
             const heat = document.getElementById('splashHeat');
@@ -836,31 +898,18 @@
                     word.appendChild(space);
                     return;
                 }
-
                 const wrap = document.createElement('span');
                 wrap.className = 'splash-letter-wrap';
-
                 const letter = document.createElement('span');
                 letter.className = 'splash-letter';
                 letter.textContent = char;
-
                 const flash = document.createElement('span');
                 flash.className = 'splash-flash';
-
                 const sparkOrigin = document.createElement('span');
                 sparkOrigin.className = 'splash-spark-origin';
-
-                wrap.appendChild(letter);
-                wrap.appendChild(flash);
-                wrap.appendChild(sparkOrigin);
+                wrap.appendChild(letter); wrap.appendChild(flash); wrap.appendChild(sparkOrigin);
                 word.appendChild(wrap);
-
-                letterNodes.push({
-                    letter,
-                    flash,
-                    sparkOrigin,
-                    finalColor: i >= creationsStartIdx ? '#FF1E38' : '#F8FAFC'
-                });
+                letterNodes.push({ letter, flash, sparkOrigin, finalColor: i >= creationsStartIdx ? '#FF1E38' : '#F8FAFC' });
             });
 
             const timers = [];
@@ -869,15 +918,7 @@
 
             function jolt(px) {
                 if (!stage || finished) return;
-                stage.animate(
-                    [
-                        { transform: 'translateX(0px)' },
-                        { transform: `translateX(${-px}px)` },
-                        { transform: `translateX(${px * 0.6}px)` },
-                        { transform: 'translateX(0px)' }
-                    ],
-                    { duration: 150, easing: 'ease-out' }
-                );
+                stage.animate([{ transform: 'translateX(0px)' }, { transform: `translateX(${-px}px)` }, { transform: `translateX(${px * 0.6}px)` }, { transform: 'translateX(0px)' }], { duration: 150, easing: 'ease-out' });
             }
 
             function emitSparks(container, count) {
@@ -886,26 +927,18 @@
                     const spark = document.createElement('span');
                     spark.className = 'splash-spark';
                     const size = 2 + Math.random() * 2.2;
-                    spark.style.width = `${size}px`;
-                    spark.style.height = `${size}px`;
+                    spark.style.width = `${size}px`; spark.style.height = `${size}px`;
                     container.appendChild(spark);
-
                     const angle = -Math.PI * (0.12 + 0.76 * Math.random());
                     const speed = 40 + Math.random() * 75;
-                    const x = Math.cos(angle) * speed;
-                    const y = Math.sin(angle) * speed;
+                    const x = Math.cos(angle) * speed, y = Math.sin(angle) * speed;
                     const fall = 30 + Math.random() * 45;
-                    const duration = 550 + Math.random() * 300;
-
-                    spark.animate(
-                        [
-                            { opacity: 0, transform: 'translate(0px, 0px)', offset: 0 },
-                            { opacity: 1, transform: 'translate(0px, 0px)', offset: 0.05 },
-                            { opacity: 1, transform: `translate(${x * 0.6}px, ${y * 0.6}px)`, offset: 0.42 },
-                            { opacity: 0, transform: `translate(${x}px, ${y + fall}px)`, offset: 1 }
-                        ],
-                        { duration, easing: 'ease-out', fill: 'forwards' }
-                    );
+                    spark.animate([
+                        { opacity: 0, transform: 'translate(0px, 0px)', offset: 0 },
+                        { opacity: 1, transform: 'translate(0px, 0px)', offset: 0.05 },
+                        { opacity: 1, transform: `translate(${x * 0.6}px, ${y * 0.6}px)`, offset: 0.42 },
+                        { opacity: 0, transform: `translate(${x}px, ${y + fall}px)`, offset: 1 }
+                    ], { duration: 550 + Math.random() * 300, easing: 'ease-out', fill: 'forwards' });
                 }
             }
 
@@ -914,6 +947,7 @@
                 finished = true;
                 timers.forEach(clearTimeout);
                 splash.remove();
+                triggerHeroEntrance();
             }
 
             function skipSplash() {
@@ -929,29 +963,21 @@
             splash.addEventListener('pointerdown', skipSplash, { once: true });
             window.addEventListener('keydown', skipSplash, { once: true });
 
-            later(120, () => {
-                heat.classList.add('active');
-                anvil.classList.add('active');
-            });
+            later(120, () => { heat.classList.add('active'); anvil.classList.add('active'); });
 
             const strikeStep = 135;
             letterNodes.forEach((node, idx) => {
                 const startMs = 260 + idx * strikeStep;
                 const impactMs = startMs + 150;
                 const isLast = idx === letterNodes.length - 1;
-
                 later(startMs, () => {
-                    node.letter.animate(
-                        [
-                            { opacity: 0, transform: 'translateY(-0.34em) scaleX(0.94) scaleY(1.12)', color: '#FFE4E8', textShadow: '0 0 32px rgba(255,30,56,1), 0 0 12px rgba(255,255,255,0.8)', offset: 0 },
-                            { opacity: 1, transform: 'translateY(0em) scaleX(1.12) scaleY(0.84)', color: '#FF5E73', textShadow: '0 0 24px rgba(255,30,56,0.9)', offset: 0.35 },
-                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF1E38', textShadow: '0 0 12px rgba(255,30,56,0.5)', offset: 0.65 },
-                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,30,56,0)', offset: 1 }
-                        ],
-                        { duration: 1150, easing: 'ease-out', fill: 'forwards' }
-                    );
+                    node.letter.animate([
+                        { opacity: 0, transform: 'translateY(-0.34em) scaleX(0.94) scaleY(1.12)', color: '#FFE4E8', textShadow: '0 0 32px rgba(255,30,56,1), 0 0 12px rgba(255,255,255,0.8)', offset: 0 },
+                        { opacity: 1, transform: 'translateY(0em) scaleX(1.12) scaleY(0.84)', color: '#FF5E73', textShadow: '0 0 24px rgba(255,30,56,0.9)', offset: 0.35 },
+                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF1E38', textShadow: '0 0 12px rgba(255,30,56,0.5)', offset: 0.65 },
+                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,30,56,0)', offset: 1 }
+                    ], { duration: 1150, easing: 'ease-out', fill: 'forwards' });
                 });
-
                 later(impactMs, () => {
                     jolt(isLast ? 3.5 : 1.6);
                     node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
@@ -968,68 +994,52 @@
                 skipHint.style.opacity = '0';
                 anvil.style.opacity = '0';
                 backdrop.style.opacity = '0';
+                triggerHeroEntrance();
 
                 if (navBrand && word) {
                     const from = word.getBoundingClientRect();
                     const to = navBrand.getBoundingClientRect();
                     const scale = Math.max(0.22, to.width / from.width);
-                    const dx = to.left - from.left;
-                    const dy = to.top - from.top;
-
-                    word.animate(
-                        [
-                            { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
-                            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0.08 }
-                        ],
-                        { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
-                    ).onfinish = finishSplash;
+                    word.animate([
+                        { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+                        { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`, opacity: 0.08 }
+                    ], { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }).onfinish = finishSplash;
                 } else {
                     later(900, finishSplash);
                 }
             });
         })();
 
-        // ---------- 2. Floating Red & White Embers Background ----------
+        // ---------- 2. Glowing Floating Embers Canvas ----------
         (function initEmbers() {
             const canvas = document.getElementById('embersCanvas');
             if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const ctx = canvas.getContext('2d');
             let w, h, particles = [];
+            function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
 
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            const count = window.innerWidth < 768 ? 28 : 55;
+            const count = window.innerWidth < 768 ? 38 : 75;
             for (let i = 0; i < count; i++) {
                 particles.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    r: Math.random() * 1.8 + 0.6,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: -(Math.random() * 0.55 + 0.15),
-                    isRed: Math.random() > 0.35,
-                    alpha: Math.random() * 0.6 + 0.2
+                    x: Math.random() * w, y: Math.random() * h,
+                    r: Math.random() * 2.2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: -(Math.random() * 0.7 + 0.2),
+                    isRed: Math.random() > 0.3,
+                    alpha: Math.random() * 0.75 + 0.2
                 });
             }
-
             function draw() {
                 ctx.clearRect(0, 0, w, h);
                 for (const p of particles) {
-                    p.x += p.vx;
-                    p.y += p.vy;
+                    p.x += p.vx; p.y += p.vy;
                     if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
                     if (p.x < -10) p.x = w + 10;
                     if (p.x > w + 10) p.x = -10;
-
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.isRed
-                        ? `rgba(255, 30, 56, ${p.alpha})`
-                        : `rgba(255, 255, 255, ${p.alpha * 0.6})`;
+                    ctx.fillStyle = p.isRed ? `rgba(255, 30, 56, ${p.alpha})` : `rgba(255, 255, 255, ${p.alpha * 0.55})`;
                     ctx.fill();
                 }
                 requestAnimationFrame(draw);
@@ -1037,50 +1047,7 @@
             draw();
         })();
 
-        // ---------- 3. UI Helpers ----------
-        function toggleService(row) {
-            row.classList.toggle('open');
-        }
-
-        function copyUdyamNumber(tooltipId) {
-            const tempInput = document.createElement('textarea');
-            tempInput.value = 'UDYAM-UP-01-0220047';
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            const el = document.getElementById(tooltipId);
-            if (el) {
-                el.textContent = 'COPIED';
-                setTimeout(() => { el.textContent = 'COPY'; }, 2000);
-            }
-        }
-
-        function downloadOfficialVipLogo() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512; canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            const grad = ctx.createLinearGradient(0, 0, 512, 512);
-            grad.addColorStop(0, '#FF1E38'); grad.addColorStop(1, '#7F091A');
-            ctx.fillStyle = grad;
-            ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 115); ctx.fill();
-            ctx.fillStyle = '#050507';
-            ctx.beginPath(); ctx.roundRect(22, 22, 468, 468, 96); ctx.fill();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 185px "Space Grotesk", Arial, sans-serif';
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('VIP', 256, 268);
-            const link = document.createElement('a');
-            link.download = 'favicon.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        }
-
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-        // ---------- 4. Projects Data & Custom SVG Icons ----------
+        // ---------- 3. Projects Data & 3D Tilt Cards ----------
         const gsMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gsGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><rect x="0" y="6" width="100" height="94" rx="26" fill="#1E3A8A"/><rect x="0" y="0" width="100" height="92" rx="26" fill="url(#gsGrad)"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="-1">GS</text></svg>`;
         const mathMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mathGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5B5BF0"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#mathGrad)"/><path d="M72 28 V21 H26 L52 50 L26 79 H72 V72" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         const vocabAppSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vocabGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7E22CE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#vocabGrad)"/><circle cx="50" cy="30" r="10.5" fill="#FFFFFF"/><path d="M47 46 C38 42 26 42 20 45 V75 C26 72 38 72 47 77 Z" fill="#FFFFFF"/><path d="M53 46 C62 42 74 42 80 45 V75 C74 72 62 72 53 77 Z" fill="#FFFFFF"/></svg>`;
@@ -1102,14 +1069,26 @@
             return `<div class="${size} rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/35 flex items-center justify-center text-[#FF1E38] text-xl shrink-0"><i class="${p.icon}"></i></div>`;
         }
 
-        function renderProjects(filter = 'all') {
+        function attach3DTilt(card) {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - 0.5;
+                const y = (e.clientY - r.top) / r.height - 0.5;
+                gsap.to(card, { rotateY: x * 10, rotateX: -y * 10, y: -6, duration: 0.3, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: 0.5, ease: 'power2.out' });
+            });
+        }
+
+        function renderProjects(filter = 'all', animatePop = false) {
             const grid = document.getElementById('projectsGrid');
             grid.innerHTML = '';
             const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
 
             list.forEach(p => {
                 const card = document.createElement('div');
-                card.className = 'bento-card rounded-3xl p-6 flex flex-col justify-between group';
+                card.className = 'project-card bento-card rounded-3xl p-6 flex flex-col justify-between group';
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
@@ -1132,20 +1111,144 @@
                         </div>
                     </div>
                 `;
+                attach3DTilt(card);
                 grid.appendChild(card);
             });
+
+            if (animatePop && typeof gsap !== 'undefined') {
+                gsap.fromTo('.project-card',
+                    { scale: 0.72, y: 45, opacity: 0, rotateX: 16 },
+                    { scale: 1, y: 0, opacity: 1, rotateX: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)' }
+                );
+            }
         }
 
         function filterProjects(type) {
-            renderProjects(type);
+            renderProjects(type, true);
             ['all', 'web', 'app'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 btn.className = t === type
                     ? 'filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all bg-[#FF1E38] text-white font-bold'
                     : 'filter-btn px-5 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all text-zinc-400 hover:text-white';
             });
-            mobileMenu.classList.add('hidden');
+            document.getElementById('mobileMenu').classList.add('hidden');
         }
+
+        // ---------- 4. GSAP ScrollTrigger Animations (Matching Video) ----------
+        function initScrollAnimations() {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Subtle Mouse Parallax on Hero Slashes
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 14;
+                gsap.to('#heroSlash1', { x, y, duration: 1.2, ease: 'power2.out' });
+                gsap.to('#heroSlash2', { x: -x, y: -y, duration: 1.2, ease: 'power2.out' });
+            });
+
+            // Stats Strip Pop-In + Number Count-Up
+            gsap.from('.stat-card', {
+                scale: 0.75, y: 30, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.6)',
+                scrollTrigger: {
+                    trigger: '#statsStrip',
+                    start: 'top 88%',
+                    once: true,
+                    onEnter: () => {
+                        document.querySelectorAll('.stat-num').forEach(el => {
+                            const target = parseInt(el.dataset.target, 10);
+                            const obj = { val: 0 };
+                            gsap.to(obj, {
+                                val: target, duration: 1.5, ease: 'power2.out',
+                                onUpdate: () => { el.textContent = target < 10 ? '0' + Math.round(obj.val) : Math.round(obj.val); }
+                            });
+                        });
+                    }
+                }
+            });
+
+            // Section Headers Reveal
+            gsap.utils.toArray('.reveal-header').forEach(el => {
+                gsap.from(el, {
+                    y: 40, opacity: 0, duration: 0.75, ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+                });
+            });
+
+            // Projects 3D Zoom-Pop Stagger (Video 00:07 -> 00:09)
+            gsap.from('.project-card', {
+                scale: 0.55, y: 70, opacity: 0, rotateX: 22,
+                duration: 0.75, stagger: { amount: 0.55, from: 'center' },
+                ease: 'back.out(1.4)',
+                scrollTrigger: { trigger: '#projectsGrid', start: 'top 82%', once: true }
+            });
+
+            // About Section Slide-In
+            gsap.from('.about-left', {
+                x: -50, opacity: 0, duration: 0.85, ease: 'power3.out',
+                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
+            });
+            gsap.from('.about-right', {
+                y: -60, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.55)',
+                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
+            });
+
+            // Services Rows Stagger
+            gsap.from('.service-anim', {
+                x: -35, opacity: 0, duration: 0.65, stagger: 0.14, ease: 'power3.out',
+                scrollTrigger: { trigger: '#services', start: 'top 80%', once: true }
+            });
+
+            // Skill Progress Bars Fill Animation (Video 00:16)
+            document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                gsap.to(bar, {
+                    width: bar.dataset.width,
+                    duration: 1.35,
+                    ease: 'power3.out',
+                    scrollTrigger: { trigger: '#skillsGrid', start: 'top 82%', once: true }
+                });
+            });
+
+            // Social Cards Stagger
+            gsap.from('.social-anim', {
+                y: 50, scale: 0.88, opacity: 0, duration: 0.7, stagger: 0.14, ease: 'back.out(1.3)',
+                scrollTrigger: { trigger: '#channels', start: 'top 82%', once: true }
+            });
+
+            // Contact Card Scale-In (Video 00:18)
+            gsap.from('#contactCard', {
+                scale: 0.9, y: 45, opacity: 0, duration: 0.85, ease: 'power3.out',
+                scrollTrigger: { trigger: '#contactCard', start: 'top 85%', once: true }
+            });
+        }
+
+        // ---------- 5. UI Controls ----------
+        function toggleService(row) { row.classList.toggle('open'); }
+
+        function copyUdyamNumber(tooltipId) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = 'UDYAM-UP-01-0220047';
+            document.body.appendChild(tempInput); tempInput.select(); document.execCommand('copy'); document.body.removeChild(tempInput);
+            const el = document.getElementById(tooltipId);
+            if (el) { el.textContent = 'COPIED'; setTimeout(() => { el.textContent = 'COPY'; }, 2000); }
+        }
+
+        function downloadOfficialVipLogo() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 512, 512);
+            grad.addColorStop(0, '#FF1E38'); grad.addColorStop(1, '#7F091A');
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.roundRect(0, 0, 512, 512, 115); ctx.fill();
+            ctx.fillStyle = '#050507'; ctx.beginPath(); ctx.roundRect(22, 22, 468, 468, 96); ctx.fill();
+            ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 185px "Space Grotesk", Arial, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VIP', 256, 268);
+            const link = document.createElement('a'); link.download = 'favicon.png'; link.href = canvas.toDataURL('image/png'); link.click();
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
 
         function openProjectModal(id) {
             const p = projectsData.find(x => x.id === id);
@@ -1177,21 +1280,6 @@
             modal.classList.add('hidden'); modal.classList.remove('flex');
         }
 
-        function openChannelPreview(name) {
-            const map = {
-                'Examcracker Steno': 'Hindi Stenography (Rishi Pranali), Dictation Speed Building, Computer Typing Drills & SSC/UPSSSC Steno Guidance.',
-                'Reasoning Athlete': 'Fast Reasoning Tricks, Analytical Puzzles, and an Athletic Mindset for Competitive Exams.'
-            };
-            document.getElementById('modalContent').innerHTML = `
-                <p class="font-mono text-xs uppercase tracking-widest text-[#FF3B5C] mb-1">Educational Community</p>
-                <h3 class="font-display text-2xl font-bold text-white mb-4">${name}</h3>
-                <p class="text-zinc-300 text-sm leading-relaxed mb-6">${map[name]}</p>
-                <div class="flex justify-end"><button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full btn-crimson text-white text-xs font-bold">Close</button></div>
-            `;
-            const modal = document.getElementById('projectModal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-        }
-
         function handleContactSubmit(e) {
             e.preventDefault();
             document.getElementById('contactSuccess').classList.remove('hidden');
@@ -1203,7 +1291,8 @@
         });
 
         window.onload = function () {
-            renderProjects('all');
+            renderProjects('all', false);
+            initScrollAnimations();
         };
     </script>
 </body>
