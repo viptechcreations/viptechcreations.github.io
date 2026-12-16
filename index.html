@@ -286,7 +286,7 @@
             cursor: pointer;
             user-select: none;
             padding: 0 16px;
-            animation: splashFailsafe 0.4s ease 9.5s forwards;
+            animation: splashFailsafe 0.4s ease 12s forwards;
         }
         @keyframes splashFailsafe {
             to { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -398,11 +398,11 @@
             <p id="splashTagline" class="splash-tagline">MSME REGISTERED • AI EDTECH STUDIO</p>
         </div>
         <div id="splashControls" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20 transition-opacity duration-300">
-            <button id="splashSoundBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#FF1E38]/20 hover:bg-[#FF1E38] border border-[#FF1E38]/60 text-white font-mono text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1.5">
+            <button id="splashSoundBtn" type="button" class="px-4 py-2 rounded-full bg-[#FF1E38]/25 hover:bg-[#FF1E38] border border-[#FF1E38]/70 text-white font-mono text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1.5 shadow-lg shadow-[#FF1E38]/20">
                 <i class="fa-solid fa-volume-high"></i>
                 <span id="splashSoundText">Tap for Sound</span>
             </button>
-            <span id="splashSkipHint" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Tap elsewhere to skip</span>
+            <span id="splashSkipHint" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 whitespace-nowrap">Tap elsewhere to skip</span>
         </div>
     </div>
 
@@ -907,7 +907,7 @@
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // ---------- 1. Crimson Red Neon Forge Splash Screen + Gunshot Sound ----------
+        // ---------- 1. Crimson Red Neon Forge Splash Screen + Fixed Gunshot Sound ----------
         let heroRevealTriggered = false;
         function triggerHeroEntrance() {
             if (heroRevealTriggered || typeof gsap === 'undefined') return;
@@ -933,42 +933,27 @@
             const tagline = document.getElementById('splashTagline');
             const controls = document.getElementById('splashControls');
             const navBrand = document.getElementById('navBrandTitle');
-
-            // Gunshot Sound Synthesizer (Web Audio API)
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            let audioCtx = AudioCtx ? new AudioCtx() : null;
             const soundBtn = document.getElementById('splashSoundBtn');
             const soundText = document.getElementById('splashSoundText');
 
-            function unlockAudio() {
-                if (!audioCtx) return;
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                if (soundText) soundText.textContent = 'Sound ON';
-            }
-
-            if (soundBtn) {
-                soundBtn.addEventListener('pointerdown', (e) => {
-                    e.stopPropagation();
-                    unlockAudio();
-                    playGunSound(false);
-                });
-            }
-
-            if (audioCtx && audioCtx.state === 'running' && soundText) {
-                soundText.textContent = 'Sound ON';
-            }
+            // Gunshot Sound Engine (Web Audio API)
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = null;
+            let soundEnabled = false;
 
             function playGunSound(isHeavy = false) {
-                if (!audioCtx || audioCtx.state !== 'running') return;
-                const now = audioCtx.currentTime;
-                const dur = isHeavy ? 0.38 : 0.2;
+                if (!soundEnabled || !audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
 
-                // 1. Gunshot Crack (Filtered White Noise)
+                const now = audioCtx.currentTime;
+                const dur = isHeavy ? 0.45 : 0.25;
+
+                // 1. Loud Gunshot Crack (White Noise Burst)
                 const bufferSize = Math.floor(audioCtx.sampleRate * dur);
                 const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
                 const data = noiseBuffer.getChannelData(0);
                 for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, isHeavy ? 1.8 : 2.6);
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, isHeavy ? 1.5 : 2.2);
                 }
 
                 const noise = audioCtx.createBufferSource();
@@ -976,11 +961,11 @@
 
                 const filter = audioCtx.createBiquadFilter();
                 filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(isHeavy ? 4200 : 3200, now);
-                filter.frequency.exponentialRampToValueAtTime(220, now + dur);
+                filter.frequency.setValueAtTime(isHeavy ? 5200 : 3800, now);
+                filter.frequency.exponentialRampToValueAtTime(180, now + dur);
 
                 const noiseGain = audioCtx.createGain();
-                noiseGain.gain.setValueAtTime(isHeavy ? 0.7 : 0.45, now);
+                noiseGain.gain.setValueAtTime(isHeavy ? 1.0 : 0.75, now);
                 noiseGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
                 noise.connect(filter);
@@ -988,22 +973,23 @@
                 noiseGain.connect(audioCtx.destination);
                 noise.start(now);
 
-                // 2. Heavy Bass Recoil Punch
+                // 2. Heavy Bass Recoil Thump
                 const osc = audioCtx.createOscillator();
                 const oscGain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(isHeavy ? 160 : 135, now);
-                osc.frequency.exponentialRampToValueAtTime(32, now + 0.12);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(isHeavy ? 180 : 145, now);
+                osc.frequency.exponentialRampToValueAtTime(28, now + 0.14);
 
-                oscGain.gain.setValueAtTime(isHeavy ? 0.65 : 0.4, now);
-                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                oscGain.gain.setValueAtTime(isHeavy ? 0.9 : 0.6, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
 
                 osc.connect(oscGain);
                 oscGain.connect(audioCtx.destination);
                 osc.start(now);
-                osc.stop(now + 0.15);
+                osc.stop(now + 0.17);
             }
 
+            // Build letters
             const brandText = 'VIP Tech Creations';
             const creationsStartIdx = brandText.indexOf('Creations');
             const letterNodes = [];
@@ -1030,13 +1016,23 @@
                 letterNodes.push({ letter, flash, sparkOrigin, finalColor: i >= creationsStartIdx ? '#FF1E38' : '#F8FAFC' });
             });
 
-            const timers = [];
+            let timers = [];
             let finished = false;
             const later = (ms, fn) => timers.push(setTimeout(fn, ms));
 
+            function clearAllTimers() {
+                timers.forEach(clearTimeout);
+                timers = [];
+            }
+
             function jolt(px) {
                 if (!stage || finished) return;
-                stage.animate([{ transform: 'translateX(0px)' }, { transform: `translateX(${-px}px)` }, { transform: `translateX(${px * 0.6}px)` }, { transform: 'translateX(0px)' }], { duration: 150, easing: 'ease-out' });
+                stage.animate([
+                    { transform: 'translateX(0px)' },
+                    { transform: `translateX(${-px}px)` },
+                    { transform: `translateX(${px * 0.6}px)` },
+                    { transform: 'translateX(0px)' }
+                ], { duration: 150, easing: 'ease-out' });
             }
 
             function emitSparks(container, count) {
@@ -1063,14 +1059,14 @@
             function finishSplash() {
                 if (finished) return;
                 finished = true;
-                timers.forEach(clearTimeout);
+                clearAllTimers();
                 splash.remove();
                 triggerHeroEntrance();
             }
 
             function skipSplash() {
                 if (finished) return;
-                timers.forEach(clearTimeout);
+                clearAllTimers();
                 backdrop.style.opacity = '0';
                 stage.style.transition = 'opacity 0.25s ease';
                 stage.style.opacity = '0';
@@ -1078,55 +1074,84 @@
                 setTimeout(finishSplash, 260);
             }
 
-            splash.addEventListener('pointerdown', skipSplash, { once: true });
+            function runForgeSequence() {
+                clearAllTimers();
+                letterNodes.forEach(n => {
+                    n.letter.getAnimations().forEach(a => a.cancel());
+                    n.letter.style.opacity = '0';
+                });
+                tagline.classList.remove('active');
+
+                later(100, () => { heat.classList.add('active'); anvil.classList.add('active'); });
+
+                const strikeStep = 135;
+                letterNodes.forEach((node, idx) => {
+                    const startMs = 200 + idx * strikeStep;
+                    const impactMs = startMs + 140;
+                    const isLast = idx === letterNodes.length - 1;
+
+                    later(startMs, () => {
+                        node.letter.animate([
+                            { opacity: 0, transform: 'translateY(-0.34em) scaleX(0.94) scaleY(1.12)', color: '#FFE4E8', textShadow: '0 0 32px rgba(255,30,56,1), 0 0 12px rgba(255,255,255,0.8)', offset: 0 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1.12) scaleY(0.84)', color: '#FF5E73', textShadow: '0 0 24px rgba(255,30,56,0.9)', offset: 0.35 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF1E38', textShadow: '0 0 12px rgba(255,30,56,0.5)', offset: 0.65 },
+                            { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,30,56,0)', offset: 1 }
+                        ], { duration: 1150, easing: 'ease-out', fill: 'forwards' });
+                    });
+
+                    later(impactMs, () => {
+                        jolt(isLast ? 3.5 : 1.6);
+                        playGunSound(isLast);
+                        node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
+                        emitSparks(node.sparkOrigin, isLast ? 12 : 4);
+                        if (isLast) tagline.classList.add('active');
+                    });
+                });
+
+                const lastImpactMs = 200 + (letterNodes.length - 1) * strikeStep + 140;
+                later(lastImpactMs + 1050, () => {
+                    if (finished) return;
+                    heat.classList.remove('active');
+                    tagline.style.opacity = '0';
+                    if (controls) controls.style.opacity = '0';
+                    anvil.style.opacity = '0';
+                    backdrop.style.opacity = '0';
+                    triggerHeroEntrance();
+
+                    if (navBrand && word) {
+                        const from = word.getBoundingClientRect();
+                        const to = navBrand.getBoundingClientRect();
+                        const scale = Math.max(0.22, to.width / from.width);
+                        word.animate([
+                            { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+                            { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`, opacity: 0.08 }
+                        ], { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }).onfinish = finishSplash;
+                    } else {
+                        later(900, finishSplash);
+                    }
+                });
+            }
+
+            // Tap for Sound Button: Unlocks audio & replays animation with full gun sound
+            if (soundBtn) {
+                soundBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    splash.style.animation = 'none';
+                    if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx) {
+                        audioCtx.resume().then(() => {
+                            soundEnabled = true;
+                            if (soundText) soundText.textContent = 'Sound ON';
+                            runForgeSequence();
+                        });
+                    }
+                });
+            }
+
+            splash.addEventListener('click', skipSplash);
             window.addEventListener('keydown', skipSplash, { once: true });
 
-            later(120, () => { heat.classList.add('active'); anvil.classList.add('active'); });
-
-            const strikeStep = 135;
-            letterNodes.forEach((node, idx) => {
-                const startMs = 260 + idx * strikeStep;
-                const impactMs = startMs + 150;
-                const isLast = idx === letterNodes.length - 1;
-                later(startMs, () => {
-                    node.letter.animate([
-                        { opacity: 0, transform: 'translateY(-0.34em) scaleX(0.94) scaleY(1.12)', color: '#FFE4E8', textShadow: '0 0 32px rgba(255,30,56,1), 0 0 12px rgba(255,255,255,0.8)', offset: 0 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1.12) scaleY(0.84)', color: '#FF5E73', textShadow: '0 0 24px rgba(255,30,56,0.9)', offset: 0.35 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: '#FF1E38', textShadow: '0 0 12px rgba(255,30,56,0.5)', offset: 0.65 },
-                        { opacity: 1, transform: 'translateY(0em) scaleX(1) scaleY(1)', color: node.finalColor, textShadow: '0 0 0px rgba(255,30,56,0)', offset: 1 }
-                    ], { duration: 1150, easing: 'ease-out', fill: 'forwards' });
-                });
-                later(impactMs, () => {
-                    jolt(isLast ? 3.5 : 1.6);
-                    playGunSound(isLast);
-                    node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
-                    emitSparks(node.sparkOrigin, isLast ? 12 : 4);
-                    if (isLast) tagline.classList.add('active');
-                });
-            });
-
-            const lastImpactMs = 260 + (letterNodes.length - 1) * strikeStep + 150;
-            later(lastImpactMs + 1050, () => {
-                if (finished) return;
-                heat.classList.remove('active');
-                tagline.style.opacity = '0';
-                if (controls) controls.style.opacity = '0';
-                anvil.style.opacity = '0';
-                backdrop.style.opacity = '0';
-                triggerHeroEntrance();
-
-                if (navBrand && word) {
-                    const from = word.getBoundingClientRect();
-                    const to = navBrand.getBoundingClientRect();
-                    const scale = Math.max(0.22, to.width / from.width);
-                    word.animate([
-                        { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
-                        { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${scale})`, opacity: 0.08 }
-                    ], { duration: 950, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }).onfinish = finishSplash;
-                } else {
-                    later(900, finishSplash);
-                }
-            });
+            runForgeSequence();
         })();
 
         // ---------- 2. Zero-Lag Floating Embers Canvas ----------
