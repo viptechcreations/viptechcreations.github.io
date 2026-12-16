@@ -115,7 +115,21 @@
             overflow-x: hidden;
         }
 
-        /* Floating Embers Canvas */
+        /* Trending Top Scroll Progress Bar */
+        #scrollProgress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #990F22, #FF1E38, #FF7A8C);
+            box-shadow: 0 0 12px rgba(255, 30, 56, 0.9);
+            z-index: 90;
+            pointer-events: none;
+            will-change: width;
+        }
+
+        /* Lightweight Floating Embers Canvas */
         #embersCanvas {
             position: fixed;
             inset: 0;
@@ -127,73 +141,93 @@
 
         /* Navbar Glass */
         .neon-nav {
-            background: rgba(5, 5, 7, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: rgba(5, 5, 7, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        /* Red Neon Slash Hero Beams with Pulse */
+        /* Red Neon Slash Hero Beams */
         .hero-slash-1 {
             position: absolute;
             width: 150vw;
-            height: 2.5px;
+            height: 2px;
             top: 28%;
             left: -25vw;
             background: linear-gradient(90deg, transparent 5%, rgba(255, 30, 56, 0.95) 35%, #FF8A99 50%, rgba(255, 30, 56, 0.95) 65%, transparent 95%);
             transform: rotate(-16deg);
-            box-shadow: 0 0 32px 8px rgba(255, 30, 56, 0.6), 0 0 85px 18px rgba(255, 30, 56, 0.28);
+            box-shadow: 0 0 26px 5px rgba(255, 30, 56, 0.55);
             pointer-events: none;
+            will-change: transform, opacity;
             animation: slashPulse 4.5s ease-in-out infinite alternate;
         }
         .hero-slash-2 {
             position: absolute;
             width: 150vw;
-            height: 2px;
+            height: 1.5px;
             top: 58%;
             left: -25vw;
             background: linear-gradient(90deg, transparent 10%, rgba(255, 30, 56, 0.85) 45%, #FF8A99 55%, transparent 90%);
             transform: rotate(13deg);
-            box-shadow: 0 0 28px 6px rgba(255, 30, 56, 0.5);
+            box-shadow: 0 0 22px 4px rgba(255, 30, 56, 0.45);
             pointer-events: none;
+            will-change: transform, opacity;
             animation: slashPulse 5.5s ease-in-out infinite alternate-reverse;
         }
         @keyframes slashPulse {
-            0% { opacity: 0.55; filter: brightness(0.9); }
-            100% { opacity: 1; filter: brightness(1.25); }
+            0% { opacity: 0.5; }
+            100% { opacity: 0.95; }
         }
         .hero-radial-red {
-            background: radial-gradient(circle at 50% 25%, rgba(255, 30, 56, 0.22) 0%, rgba(255, 30, 56, 0.05) 42%, transparent 72%);
+            background: radial-gradient(circle at 50% 24%, rgba(255, 30, 56, 0.2) 0%, rgba(255, 30, 56, 0.04) 42%, transparent 72%);
         }
 
-        /* Dark Bento Glass Card with 3D Perspective */
+        /* Zero-Lag Bento Card with Trending Cursor Spotlight */
         .bento-card {
-            background: linear-gradient(155deg, rgba(22, 22, 28, 0.9), rgba(9, 9, 12, 0.96));
+            position: relative;
+            background: linear-gradient(155deg, #131318 0%, #09090C 100%);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transform-style: preserve-3d;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            will-change: transform, opacity;
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(360px circle at var(--mx, -200px) var(--my, -200px), rgba(255, 30, 56, 0.16), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bento-card:hover::before {
+            opacity: 1;
+        }
+        .bento-card > * {
+            position: relative;
+            z-index: 1;
         }
         .bento-card:hover {
-            border-color: rgba(255, 30, 56, 0.6);
-            box-shadow: 0 22px 48px -14px rgba(255, 30, 56, 0.32);
+            border-color: rgba(255, 30, 56, 0.55);
+            box-shadow: 0 18px 40px -14px rgba(255, 30, 56, 0.28);
+            transform: translateY(-5px);
         }
 
         /* Red Neon Button */
         .btn-crimson {
             background: linear-gradient(135deg, #FF1E38 0%, #D90B26 100%);
-            box-shadow: 0 0 24px -4px rgba(255, 30, 56, 0.65);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 0 22px -4px rgba(255, 30, 56, 0.6);
+            transition: box-shadow 0.25s ease;
         }
         .btn-crimson:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 36px 0px rgba(255, 30, 56, 0.9);
+            box-shadow: 0 0 34px 0px rgba(255, 30, 56, 0.85);
         }
 
-        /* Swinging Lanyard ID Card (Like Video 00:10-00:12) */
+        /* Swinging Lanyard ID Card */
         .lanyard-swing {
             transform-origin: top center;
+            will-change: transform;
             animation: pendulumSwing 4.8s ease-in-out infinite;
         }
         @keyframes pendulumSwing {
@@ -225,14 +259,15 @@
             color: #FF1E38;
         }
 
-        /* Infinite Toolkit Marquee (Like Video 00:16-00:17) */
+        /* Infinite Toolkit Marquee */
         @keyframes toolkitMarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
         .animate-toolkit-marquee {
             display: flex;
             width: max-content;
+            will-change: transform;
             animation: toolkitMarquee 22s linear infinite;
         }
         .animate-toolkit-marquee:hover {
@@ -243,14 +278,15 @@
         .skill-bar-fill {
             width: 0%;
             background: linear-gradient(90deg, #990F22 0%, #FF1E38 65%, #FF7A8C 100%);
-            box-shadow: 0 0 14px rgba(255, 30, 56, 0.7);
+            box-shadow: 0 0 12px rgba(255, 30, 56, 0.65);
+            will-change: width;
         }
 
         /* Glowing Contact Box */
         .contact-glow-box {
-            background: linear-gradient(160deg, rgba(18, 10, 14, 0.94), rgba(8, 8, 11, 0.98));
-            border: 1px solid rgba(255, 30, 56, 0.45);
-            box-shadow: 0 0 65px -18px rgba(255, 30, 56, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: linear-gradient(160deg, #120A0E 0%, #08080B 100%);
+            border: 1px solid rgba(255, 30, 56, 0.42);
+            box-shadow: 0 0 55px -18px rgba(255, 30, 56, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
 
         /* ---------- Crimson Red Neon Forge Splash Screen (UNCHANGED) ---------- */
@@ -370,6 +406,9 @@
 </head>
 <body class="antialiased selection:bg-[#FF1E38] selection:text-white">
 
+    <!-- Top Crimson Scroll Progress Bar -->
+    <div id="scrollProgress" aria-hidden="true"></div>
+
     <!-- Floating Red/White Glowing Embers Background -->
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
@@ -404,17 +443,17 @@
                     </div>
                 </a>
 
-                <nav class="hidden md:flex items-center space-x-8 text-xs font-mono uppercase tracking-widest text-zinc-400">
+                <nav class="hidden md:flex items-center space-x-7 text-xs font-mono uppercase tracking-widest text-zinc-400">
                     <a href="#home" class="hover:text-white transition-colors">Home</a>
                     <a href="#projects" onclick="filterProjects('all')" class="hover:text-white transition-colors">Projects</a>
                     <a href="#about" class="hover:text-white transition-colors">About</a>
                     <a href="#services" class="hover:text-white transition-colors">Services</a>
-                    <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                    <a href="#channels" class="hover:text-white transition-colors">Channels</a>
                     <a href="#contact" class="hover:text-[#FF1E38] transition-colors">Contact</a>
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-crimson text-white font-semibold text-xs uppercase tracking-wider">
+                    <a href="https://viptechcreations.github.io/ExamCracker/" target="_blank" rel="noopener noreferrer" class="magnetic-btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-crimson text-white font-semibold text-xs uppercase tracking-wider">
                         <span>ExamCracker AI</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </a>
@@ -429,8 +468,8 @@
             <a href="#home" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Home</a>
             <a href="#projects" onclick="filterProjects('all')" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">All Projects (9)</a>
             <a href="#about" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">About Studio</a>
-            <a href="#services" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Services</a>
-            <a href="#skills" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Skills &amp; Toolkit</a>
+            <a href="#services" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Services &amp; Skills</a>
+            <a href="#channels" class="block px-4 py-2.5 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-white text-sm">Official Channels</a>
             <a href="#contact" class="block px-4 py-2.5 rounded-lg text-[#FF1E38] hover:bg-zinc-900 text-sm font-semibold">Contact Us</a>
         </div>
     </header>
@@ -463,17 +502,17 @@
                     </p>
 
                     <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full btn-crimson text-white font-bold text-sm uppercase tracking-wider">
+                        <a href="#projects" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full btn-crimson text-white font-bold text-sm uppercase tracking-wider">
                             <span>Explore 9 Projects</span>
                             <i class="fa-solid fa-arrow-down text-xs"></i>
                         </a>
-                        <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-zinc-950/90 hover:bg-zinc-900 text-zinc-200 font-bold text-sm uppercase tracking-wider border border-zinc-800 hover:border-[#FF1E38]/50 transition-all">
+                        <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-zinc-950 hover:bg-zinc-900 text-zinc-200 font-bold text-sm uppercase tracking-wider border border-zinc-800 hover:border-[#FF1E38]/50 transition-all">
                             <i class="fa-brands fa-github text-base text-[#FF1E38]"></i>
                             <span>@viptechcreations</span>
                         </a>
                     </div>
 
-                    <!-- Animated Stats Strip (Like Video 00:05) -->
+                    <!-- Replayable Animated Stats Strip -->
                     <div id="statsStrip" class="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-zinc-800/80">
                         <div class="stat-card bento-card rounded-2xl p-4 sm:p-5 text-center">
                             <div class="font-display text-3xl sm:text-5xl font-extrabold text-white">
@@ -498,7 +537,7 @@
             </div>
         </section>
 
-        <!-- 2. 3D ZOOM-POP BENTO PROJECTS GRID (Like Video 00:07-00:09) -->
+        <!-- 2. 3D ZOOM-POP BENTO PROJECTS GRID -->
         <section id="projects" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
@@ -523,15 +562,14 @@
                 </div>
 
                 <!-- Dynamic 3D Pop-In Grid -->
-                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="perspective: 1200px;"></div>
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="perspective: 1100px;"></div>
             </div>
         </section>
 
-        <!-- 3. ABOUT STUDIO WITH SWINGING LANYARD ID CARD (Like Video 00:10-00:12) -->
+        <!-- 3. ABOUT STUDIO WITH SWINGING LANYARD ID CARD -->
         <section id="about" class="py-24 relative border-t border-zinc-900 bg-zinc-950/35 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left Copy -->
                     <div class="lg:col-span-7 about-left space-y-6">
                         <p class="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1E38]">// ABOUT THE STUDIO</p>
                         <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white uppercase leading-tight">
@@ -552,15 +590,12 @@
                         </div>
                     </div>
 
-                    <!-- Right Hanging / Swinging Studio ID Card -->
                     <div class="lg:col-span-5 flex justify-center about-right">
                         <div class="relative flex flex-col items-center">
-                            <!-- Top Anchor Pin -->
                             <div class="w-4 h-4 rounded-full bg-zinc-800 border-2 border-[#FF1E38] shadow-[0_0_12px_#FF1E38] z-20"></div>
-                            <!-- Swinging Lanyard + Card -->
                             <div class="lanyard-swing flex flex-col items-center -mt-1">
                                 <div class="w-[2px] h-14 bg-gradient-to-b from-[#FF1E38] to-zinc-700"></div>
-                                <div class="w-72 sm:w-80 rounded-3xl p-6 bg-gradient-to-b from-[#161014] to-[#08080B] border border-[#FF1E38]/45 shadow-[0_25px_60px_-15px_rgba(255,30,56,0.35)] relative overflow-hidden">
+                                <div class="w-72 sm:w-80 rounded-3xl p-6 bg-gradient-to-b from-[#161014] to-[#08080B] border border-[#FF1E38]/45 shadow-[0_25px_55px_-15px_rgba(255,30,56,0.32)] relative overflow-hidden">
                                     <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#FF1E38] to-transparent"></div>
                                     <div class="flex items-center justify-between mb-6">
                                         <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-400">OFFICIAL PASS</span>
@@ -588,7 +623,7 @@
             </div>
         </section>
 
-        <!-- 4. STAGGERED SERVICES ACCORDION (Like Video 00:13-00:15) -->
+        <!-- 4. STAGGERED SERVICES ACCORDION -->
         <section id="services" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header text-center mb-14">
@@ -647,7 +682,7 @@
             </div>
         </section>
 
-        <!-- 5. ANIMATED SKILL BARS & INFINITE TOOLKIT MARQUEE (Like Video 00:16-00:17) -->
+        <!-- 5. REPLAYABLE SKILL BARS & INFINITE TOOLKIT MARQUEE -->
         <section id="skills" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40 overflow-hidden">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header text-center mb-14">
@@ -657,7 +692,6 @@
                     </h2>
                 </div>
 
-                <!-- 2-Column Animated Progress Bars -->
                 <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-7 mb-20">
                     <div class="skill-item">
                         <div class="flex justify-between text-xs font-mono uppercase mb-2">
@@ -711,7 +745,6 @@
                         <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-github text-white"></i>GitHub Pages</span>
                         <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-bolt text-emerald-400"></i>Vercel</span>
                     </div>
-                    <!-- Duplicate for seamless loop -->
                     <div class="flex items-center gap-4 px-2">
                         <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-solid fa-mobile-screen-button text-[#FF1E38]"></i>Flutter &amp; Dart</span>
                         <span class="bento-card px-5 py-2.5 rounded-xl text-xs font-semibold text-zinc-200 flex items-center gap-2.5"><i class="fa-brands fa-html5 text-orange-400"></i>HTML5 &amp; JS</span>
@@ -725,7 +758,7 @@
             </div>
         </section>
 
-        <!-- 6. OFFICIAL CHANNELS (SOCIAL CARDS) -->
+        <!-- 6. OFFICIAL CHANNELS & COMMUNITIES (RESTORED COMPLETE) -->
         <section id="channels" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
@@ -735,14 +768,15 @@
                     </h2>
                 </div>
 
-                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Primary 3 Social Cards -->
+                <div class="grid w-full max-w-5xl mx-auto grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
                     <!-- GitHub Social Card -->
                     <a href="https://github.com/viptechcreations" target="_blank" rel="noopener noreferrer"
                        class="social-anim group relative flex aspect-[34/35] w-full max-w-[340px] flex-col justify-between overflow-hidden rounded-3xl p-6 text-left shadow-md ring-1 ring-white/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:ring-[#FF1E38]/60 bg-gradient-to-br from-zinc-900 to-black text-white">
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-15 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
                         </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/10 backdrop-blur-sm">
+                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/10">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.6 18 4.9 18 4.9c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
                         </div>
                         <div class="relative z-10">
@@ -757,7 +791,7 @@
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
                         </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
                         </div>
                         <div class="relative z-10">
@@ -772,7 +806,7 @@
                         <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-10 w-[250px] h-[250px] opacity-20 blur-sm transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-full h-full"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
                         </div>
-                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+                        <div class="relative z-10 flex w-14 h-14 items-center justify-center rounded-2xl bg-white/15">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
                         </div>
                         <div class="relative z-10">
@@ -781,10 +815,43 @@
                         </div>
                     </a>
                 </div>
+
+                <!-- Restored Specialized Learning Channels (Examcracker Steno & Reasoning Athlete) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <div class="social-anim bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/35 flex items-center justify-center text-[#FF1E38] text-xl shrink-0">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Examcracker Steno</h3>
+                                <p class="text-zinc-400 text-xs mt-0.5">Hindi Stenography (Rishi System) &amp; Typing Drills Hub</p>
+                            </div>
+                        </div>
+                        <button onclick="openChannelPreview('Examcracker Steno')" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-200 hover:text-white border border-zinc-800 text-xs font-semibold transition-colors shrink-0">
+                            Overview
+                        </button>
+                    </div>
+
+                    <div class="social-anim bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/35 flex items-center justify-center text-[#FF1E38] text-xl shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white">Reasoning Athlete</h3>
+                                <p class="text-zinc-400 text-xs mt-0.5">Analytical Reasoning &amp; Competitive Exam Discipline</p>
+                            </div>
+                        </div>
+                        <button onclick="openChannelPreview('Reasoning Athlete')" class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-[#FF1E38] text-zinc-200 hover:text-white border border-zinc-800 text-xs font-semibold transition-colors shrink-0">
+                            Overview
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- 7. GLOWING CONTACT CARD (Like Video 00:18) -->
+        <!-- 7. GLOWING CONTACT CARD -->
         <section id="contact" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header text-center mb-10">
@@ -816,7 +883,7 @@
                             <label class="block text-[11px] font-mono uppercase tracking-wider text-zinc-400 mb-1.5">Message</label>
                             <textarea rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3.5 rounded-xl bg-black/75 border border-zinc-800 text-white text-sm focus:outline-none focus:border-[#FF1E38] transition-colors"></textarea>
                         </div>
-                        <button type="submit" class="w-full py-4 rounded-xl btn-crimson text-white font-bold text-sm uppercase tracking-wider">
+                        <button type="submit" class="magnetic-btn w-full py-4 rounded-xl btn-crimson text-white font-bold text-sm uppercase tracking-wider">
                             Send Inquiry <i class="fa-regular fa-paper-plane ml-2"></i>
                         </button>
                     </form>
@@ -846,8 +913,8 @@
         </div>
     </footer>
 
-    <!-- Project Detail Modal -->
-    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <!-- Project / Channel Detail Modal -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
         <div class="bento-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[#FF1E38]/35 relative">
             <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
@@ -865,8 +932,8 @@
             if (heroRevealTriggered || typeof gsap === 'undefined') return;
             heroRevealTriggered = true;
             gsap.fromTo('.hero-anim',
-                { y: 36, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: 'power3.out' }
+                { y: 34, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out', force3D: true }
             );
         }
 
@@ -1010,44 +1077,56 @@
             });
         })();
 
-        // ---------- 2. Glowing Floating Embers Canvas ----------
+        // ---------- 2. Zero-Lag Floating Embers Canvas ----------
         (function initEmbers() {
             const canvas = document.getElementById('embersCanvas');
             if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const ctx = canvas.getContext('2d');
             let w, h, particles = [];
             function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
+            window.addEventListener('resize', resize, { passive: true }); resize();
 
-            const count = window.innerWidth < 768 ? 38 : 75;
+            const count = window.innerWidth < 768 ? 22 : 40;
             for (let i = 0; i < count; i++) {
                 particles.push({
                     x: Math.random() * w, y: Math.random() * h,
-                    r: Math.random() * 2.2 + 0.6,
-                    vx: (Math.random() - 0.5) * 0.4,
-                    vy: -(Math.random() * 0.7 + 0.2),
+                    r: Math.random() * 1.9 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: -(Math.random() * 0.55 + 0.15),
                     isRed: Math.random() > 0.3,
-                    alpha: Math.random() * 0.75 + 0.2
+                    alpha: Math.random() * 0.65 + 0.2
                 });
             }
             function draw() {
-                ctx.clearRect(0, 0, w, h);
-                for (const p of particles) {
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-                    if (p.x < -10) p.x = w + 10;
-                    if (p.x > w + 10) p.x = -10;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.isRed ? `rgba(255, 30, 56, ${p.alpha})` : `rgba(255, 255, 255, ${p.alpha * 0.55})`;
-                    ctx.fill();
+                if (!document.hidden) {
+                    ctx.clearRect(0, 0, w, h);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.x += p.vx; p.y += p.vy;
+                        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                        if (p.x < -10) p.x = w + 10;
+                        if (p.x > w + 10) p.x = -10;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.isRed ? `rgba(255, 30, 56, ${p.alpha})` : `rgba(255, 255, 255, ${p.alpha * 0.5})`;
+                        ctx.fill();
+                    }
                 }
                 requestAnimationFrame(draw);
             }
             draw();
         })();
 
-        // ---------- 3. Projects Data & 3D Tilt Cards ----------
+        // ---------- 3. Top Scroll Progress Bar ----------
+        window.addEventListener('scroll', () => {
+            const bar = document.getElementById('scrollProgress');
+            if (!bar) return;
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+        }, { passive: true });
+
+        // ---------- 4. Projects Data & Cursor Spotlight Cards ----------
         const gsMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gsGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><rect x="0" y="6" width="100" height="94" rx="26" fill="#1E3A8A"/><rect x="0" y="0" width="100" height="92" rx="26" fill="url(#gsGrad)"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="40" letter-spacing="-1">GS</text></svg>`;
         const mathMasterSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mathGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5B5BF0"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#mathGrad)"/><path d="M72 28 V21 H26 L52 50 L26 79 H72 V72" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         const vocabAppSvg = `<svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vocabGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7E22CE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#vocabGrad)"/><circle cx="50" cy="30" r="10.5" fill="#FFFFFF"/><path d="M47 46 C38 42 26 42 20 45 V75 C26 72 38 72 47 77 Z" fill="#FFFFFF"/><path d="M53 46 C62 42 74 42 80 45 V75 C74 72 62 72 53 77 Z" fill="#FFFFFF"/></svg>`;
@@ -1069,19 +1148,17 @@
             return `<div class="${size} rounded-2xl bg-[#FF1E38]/15 border border-[#FF1E38]/35 flex items-center justify-center text-[#FF1E38] text-xl shrink-0"><i class="${p.icon}"></i></div>`;
         }
 
-        function attach3DTilt(card) {
-            card.addEventListener('mousemove', (e) => {
-                const r = card.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width - 0.5;
-                const y = (e.clientY - r.top) / r.height - 0.5;
-                gsap.to(card, { rotateY: x * 10, rotateX: -y * 10, y: -6, duration: 0.3, ease: 'power2.out' });
-            });
-            card.addEventListener('mouseleave', () => {
-                gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: 0.5, ease: 'power2.out' });
-            });
+        function attachSpotlight(el) {
+            el.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                el.style.setProperty('--my', `${e.clientY - r.top}px`);
+            }, { passive: true });
         }
 
-        function renderProjects(filter = 'all', animatePop = false) {
+        let projectScrollTrigger = null;
+        function renderProjects(filter = 'all', animateNow = false) {
             const grid = document.getElementById('projectsGrid');
             grid.innerHTML = '';
             const list = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
@@ -1111,15 +1188,16 @@
                         </div>
                     </div>
                 `;
-                attach3DTilt(card);
+                attachSpotlight(card);
                 grid.appendChild(card);
             });
 
-            if (animatePop && typeof gsap !== 'undefined') {
+            if (animateNow && typeof gsap !== 'undefined') {
                 gsap.fromTo('.project-card',
-                    { scale: 0.72, y: 45, opacity: 0, rotateX: 16 },
-                    { scale: 1, y: 0, opacity: 1, rotateX: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(1.4)' }
+                    { scale: 0.78, y: 40, opacity: 0, rotateX: 14 },
+                    { scale: 1, y: 0, opacity: 1, rotateX: 0, duration: 0.55, stagger: 0.05, ease: 'back.out(1.4)', force3D: true }
                 );
+                if (typeof ScrollTrigger !== 'undefined') setTimeout(() => ScrollTrigger.refresh(), 100);
             }
         }
 
@@ -1134,95 +1212,120 @@
             document.getElementById('mobileMenu').classList.add('hidden');
         }
 
-        // ---------- 4. GSAP ScrollTrigger Animations (Matching Video) ----------
+        // ---------- 5. Replayable & Zero-Lag GSAP ScrollTrigger Animations ----------
+        function runStatsCounter() {
+            document.querySelectorAll('.stat-num').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                const obj = { val: 0 };
+                gsap.to(obj, {
+                    val: target, duration: 1.3, ease: 'power2.out',
+                    onUpdate: () => { el.textContent = target < 10 ? '0' + Math.round(obj.val) : Math.round(obj.val); }
+                });
+            });
+        }
+
         function initScrollAnimations() {
             if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
             gsap.registerPlugin(ScrollTrigger);
 
-            // Subtle Mouse Parallax on Hero Slashes
-            window.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 20;
-                const y = (e.clientY / window.innerHeight - 0.5) * 14;
-                gsap.to('#heroSlash1', { x, y, duration: 1.2, ease: 'power2.out' });
-                gsap.to('#heroSlash2', { x: -x, y: -y, duration: 1.2, ease: 'power2.out' });
-            });
+            // Attach cursor spotlight to all static bento cards
+            document.querySelectorAll('.bento-card').forEach(attachSpotlight);
 
-            // Stats Strip Pop-In + Number Count-Up
+            // Lightweight Mouse Parallax on Hero Slashes (quickTo = 0 lag)
+            if (window.matchMedia('(pointer: fine)').matches) {
+                const s1x = gsap.quickTo('#heroSlash1', 'x', { duration: 0.8, ease: 'power2.out' });
+                const s1y = gsap.quickTo('#heroSlash1', 'y', { duration: 0.8, ease: 'power2.out' });
+                const s2x = gsap.quickTo('#heroSlash2', 'x', { duration: 0.8, ease: 'power2.out' });
+                const s2y = gsap.quickTo('#heroSlash2', 'y', { duration: 0.8, ease: 'power2.out' });
+
+                window.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 18;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 12;
+                    s1x(x); s1y(y); s2x(-x); s2y(-y);
+                }, { passive: true });
+
+                // Magnetic Buttons (quickTo = 0 lag)
+                document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                    const bx = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power2.out' });
+                    const by = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power2.out' });
+                    btn.addEventListener('mousemove', (e) => {
+                        const r = btn.getBoundingClientRect();
+                        bx((e.clientX - r.left - r.width / 2) * 0.28);
+                        by((e.clientY - r.top - r.height / 2) * 0.28);
+                    });
+                    btn.addEventListener('mouseleave', () => { bx(0); by(0); });
+                });
+            }
+
+            // Stats Strip Pop-In + Replayable Number Count-Up
             gsap.from('.stat-card', {
-                scale: 0.75, y: 30, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'back.out(1.6)',
+                scale: 0.8, y: 28, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.5)', force3D: true,
                 scrollTrigger: {
                     trigger: '#statsStrip',
-                    start: 'top 88%',
-                    once: true,
-                    onEnter: () => {
-                        document.querySelectorAll('.stat-num').forEach(el => {
-                            const target = parseInt(el.dataset.target, 10);
-                            const obj = { val: 0 };
-                            gsap.to(obj, {
-                                val: target, duration: 1.5, ease: 'power2.out',
-                                onUpdate: () => { el.textContent = target < 10 ? '0' + Math.round(obj.val) : Math.round(obj.val); }
-                            });
-                        });
-                    }
+                    start: 'top 90%',
+                    toggleActions: 'play none none reverse',
+                    onEnter: runStatsCounter,
+                    onEnterBack: runStatsCounter
                 }
             });
 
-            // Section Headers Reveal
+            // Section Headers Reveal (Replays on scroll up/down)
             gsap.utils.toArray('.reveal-header').forEach(el => {
                 gsap.from(el, {
-                    y: 40, opacity: 0, duration: 0.75, ease: 'power3.out',
-                    scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+                    y: 36, opacity: 0, duration: 0.65, ease: 'power3.out', force3D: true,
+                    scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' }
                 });
             });
 
-            // Projects 3D Zoom-Pop Stagger (Video 00:07 -> 00:09)
+            // Projects 3D Zoom-Pop Stagger (Replays on scroll up/down)
             gsap.from('.project-card', {
-                scale: 0.55, y: 70, opacity: 0, rotateX: 22,
-                duration: 0.75, stagger: { amount: 0.55, from: 'center' },
-                ease: 'back.out(1.4)',
-                scrollTrigger: { trigger: '#projectsGrid', start: 'top 82%', once: true }
+                scale: 0.72, y: 55, opacity: 0, rotateX: 16,
+                duration: 0.65, stagger: { amount: 0.45, from: 'center' },
+                ease: 'back.out(1.35)', force3D: true,
+                scrollTrigger: { trigger: '#projectsGrid', start: 'top 85%', toggleActions: 'play none none reverse' }
             });
 
-            // About Section Slide-In
+            // About Section Slide-In (Replays)
             gsap.from('.about-left', {
-                x: -50, opacity: 0, duration: 0.85, ease: 'power3.out',
-                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
+                x: -45, opacity: 0, duration: 0.75, ease: 'power3.out', force3D: true,
+                scrollTrigger: { trigger: '#about', start: 'top 82%', toggleActions: 'play none none reverse' }
             });
             gsap.from('.about-right', {
-                y: -60, opacity: 0, duration: 1, ease: 'elastic.out(1, 0.55)',
-                scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
+                y: -50, opacity: 0, duration: 0.85, ease: 'back.out(1.4)', force3D: true,
+                scrollTrigger: { trigger: '#about', start: 'top 82%', toggleActions: 'play none none reverse' }
             });
 
-            // Services Rows Stagger
+            // Services Rows Stagger (Replays)
             gsap.from('.service-anim', {
-                x: -35, opacity: 0, duration: 0.65, stagger: 0.14, ease: 'power3.out',
-                scrollTrigger: { trigger: '#services', start: 'top 80%', once: true }
+                x: -30, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out', force3D: true,
+                scrollTrigger: { trigger: '#services', start: 'top 82%', toggleActions: 'play none none reverse' }
             });
 
-            // Skill Progress Bars Fill Animation (Video 00:16)
+            // Skill Progress Bars Fill Animation (Replays)
             document.querySelectorAll('.skill-bar-fill').forEach(bar => {
-                gsap.to(bar, {
-                    width: bar.dataset.width,
-                    duration: 1.35,
-                    ease: 'power3.out',
-                    scrollTrigger: { trigger: '#skillsGrid', start: 'top 82%', once: true }
-                });
+                gsap.fromTo(bar,
+                    { width: '0%' },
+                    {
+                        width: bar.dataset.width, duration: 1.2, ease: 'power3.out',
+                        scrollTrigger: { trigger: '#skillsGrid', start: 'top 84%', toggleActions: 'play none none reverse' }
+                    }
+                );
             });
 
-            // Social Cards Stagger
+            // Channels & Community Cards Stagger (Replays)
             gsap.from('.social-anim', {
-                y: 50, scale: 0.88, opacity: 0, duration: 0.7, stagger: 0.14, ease: 'back.out(1.3)',
-                scrollTrigger: { trigger: '#channels', start: 'top 82%', once: true }
+                y: 45, scale: 0.9, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.3)', force3D: true,
+                scrollTrigger: { trigger: '#channels', start: 'top 84%', toggleActions: 'play none none reverse' }
             });
 
-            // Contact Card Scale-In (Video 00:18)
+            // Contact Card Scale-In (Replays)
             gsap.from('#contactCard', {
-                scale: 0.9, y: 45, opacity: 0, duration: 0.85, ease: 'power3.out',
-                scrollTrigger: { trigger: '#contactCard', start: 'top 85%', once: true }
+                scale: 0.92, y: 40, opacity: 0, duration: 0.75, ease: 'power3.out', force3D: true,
+                scrollTrigger: { trigger: '#contactCard', start: 'top 86%', toggleActions: 'play none none reverse' }
             });
         }
 
-        // ---------- 5. UI Controls ----------
+        // ---------- 6. UI Controls ----------
         function toggleService(row) { row.classList.toggle('open'); }
 
         function copyUdyamNumber(tooltipId) {
@@ -1270,6 +1373,21 @@
                         : `<button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full btn-crimson text-white text-xs font-bold">Close</button>`
                     }
                 </div>
+            `;
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+
+        function openChannelPreview(name) {
+            const map = {
+                'Examcracker Steno': 'Hindi Stenography (Rishi Pranali), Dictation Speed Building, Computer Typing Drills & SSC/UPSSSC Steno Guidance.',
+                'Reasoning Athlete': 'Fast Reasoning Tricks, Analytical Puzzles, and an Athletic Mindset for Competitive Exams.'
+            };
+            document.getElementById('modalContent').innerHTML = `
+                <p class="font-mono text-xs uppercase tracking-widest text-[#FF3B5C] mb-1">Educational Community</p>
+                <h3 class="font-display text-2xl font-bold text-white mb-4">${name}</h3>
+                <p class="text-zinc-300 text-sm leading-relaxed mb-6">${map[name]}</p>
+                <div class="flex justify-end"><button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full btn-crimson text-white text-xs font-bold">Close</button></div>
             `;
             const modal = document.getElementById('projectModal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
