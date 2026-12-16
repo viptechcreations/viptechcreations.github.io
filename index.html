@@ -201,13 +201,8 @@
             pointer-events: none;
             z-index: 0;
         }
-        .bento-card:hover::before {
-            opacity: 1;
-        }
-        .bento-card > * {
-            position: relative;
-            z-index: 1;
-        }
+        .bento-card:hover::before { opacity: 1; }
+        .bento-card > * { position: relative; z-index: 1; }
         .bento-card:hover {
             border-color: rgba(255, 30, 56, 0.55);
             box-shadow: 0 18px 40px -14px rgba(255, 30, 56, 0.28);
@@ -250,14 +245,8 @@
             transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
             opacity: 0;
         }
-        .service-row.open .service-body {
-            max-height: 200px;
-            opacity: 1;
-        }
-        .service-row.open .service-plus {
-            transform: rotate(45deg);
-            color: #FF1E38;
-        }
+        .service-row.open .service-body { max-height: 200px; opacity: 1; }
+        .service-row.open .service-plus { transform: rotate(45deg); color: #FF1E38; }
 
         /* Infinite Toolkit Marquee */
         @keyframes toolkitMarquee {
@@ -270,9 +259,7 @@
             will-change: transform;
             animation: toolkitMarquee 22s linear infinite;
         }
-        .animate-toolkit-marquee:hover {
-            animation-play-state: paused;
-        }
+        .animate-toolkit-marquee:hover { animation-play-state: paused; }
 
         /* Glowing Skill Bar */
         .skill-bar-fill {
@@ -289,7 +276,7 @@
             box-shadow: 0 0 55px -18px rgba(255, 30, 56, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
 
-        /* ---------- Crimson Red Neon Forge Splash Screen (UNCHANGED) ---------- */
+        /* ---------- Crimson Red Neon Forge Splash Screen ---------- */
         #vipSplash {
             position: fixed;
             inset: 0;
@@ -384,18 +371,6 @@
             transition: opacity 0.75s ease, letter-spacing 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .splash-tagline.active { opacity: 1; letter-spacing: 0.22em; }
-        .splash-skip-hint {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: rgba(148, 163, 184, 0.55);
-            transition: opacity 0.3s ease;
-        }
 
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
@@ -412,7 +387,7 @@
     <!-- Floating Red/White Glowing Embers Background -->
     <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
-    <!-- Crimson Red Neon Forge Splash Screen -->
+    <!-- Crimson Red Neon Forge Splash Screen with Gun Sound -->
     <div id="vipSplash" aria-hidden="true" title="Click or press any key to skip">
         <div id="splashBackdrop" class="splash-backdrop"></div>
         <div id="splashHeat" class="splash-heat"></div>
@@ -422,7 +397,13 @@
             </div>
             <p id="splashTagline" class="splash-tagline">MSME REGISTERED • AI EDTECH STUDIO</p>
         </div>
-        <div id="splashSkipHint" class="splash-skip-hint">Tap anywhere to skip</div>
+        <div id="splashControls" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20 transition-opacity duration-300">
+            <button id="splashSoundBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#FF1E38]/20 hover:bg-[#FF1E38] border border-[#FF1E38]/60 text-white font-mono text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high"></i>
+                <span id="splashSoundText">Tap for Sound</span>
+            </button>
+            <span id="splashSkipHint" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Tap elsewhere to skip</span>
+        </div>
     </div>
 
     <!-- Sticky Navbar -->
@@ -758,7 +739,7 @@
             </div>
         </section>
 
-        <!-- 6. OFFICIAL CHANNELS & COMMUNITIES (RESTORED COMPLETE) -->
+        <!-- 6. OFFICIAL CHANNELS & COMMUNITIES -->
         <section id="channels" class="py-24 relative border-t border-zinc-900">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-header text-center max-w-2xl mx-auto mb-14">
@@ -816,7 +797,7 @@
                     </a>
                 </div>
 
-                <!-- Restored Specialized Learning Channels (Examcracker Steno & Reasoning Athlete) -->
+                <!-- Specialized Learning Channels -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                     <div class="social-anim bento-card rounded-3xl p-6 flex items-center justify-between gap-4">
                         <div class="flex items-center gap-4">
@@ -926,7 +907,7 @@
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // ---------- 1. Crimson Red Neon Forge Splash Screen ----------
+        // ---------- 1. Crimson Red Neon Forge Splash Screen + Gunshot Sound ----------
         let heroRevealTriggered = false;
         function triggerHeroEntrance() {
             if (heroRevealTriggered || typeof gsap === 'undefined') return;
@@ -950,8 +931,78 @@
             const word = document.getElementById('splashWord');
             const anvil = document.getElementById('splashAnvil');
             const tagline = document.getElementById('splashTagline');
-            const skipHint = document.getElementById('splashSkipHint');
+            const controls = document.getElementById('splashControls');
             const navBrand = document.getElementById('navBrandTitle');
+
+            // Gunshot Sound Synthesizer (Web Audio API)
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            let audioCtx = AudioCtx ? new AudioCtx() : null;
+            const soundBtn = document.getElementById('splashSoundBtn');
+            const soundText = document.getElementById('splashSoundText');
+
+            function unlockAudio() {
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                if (soundText) soundText.textContent = 'Sound ON';
+            }
+
+            if (soundBtn) {
+                soundBtn.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    unlockAudio();
+                    playGunSound(false);
+                });
+            }
+
+            if (audioCtx && audioCtx.state === 'running' && soundText) {
+                soundText.textContent = 'Sound ON';
+            }
+
+            function playGunSound(isHeavy = false) {
+                if (!audioCtx || audioCtx.state !== 'running') return;
+                const now = audioCtx.currentTime;
+                const dur = isHeavy ? 0.38 : 0.2;
+
+                // 1. Gunshot Crack (Filtered White Noise)
+                const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, isHeavy ? 1.8 : 2.6);
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = noiseBuffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(isHeavy ? 4200 : 3200, now);
+                filter.frequency.exponentialRampToValueAtTime(220, now + dur);
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(isHeavy ? 0.7 : 0.45, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+                noise.connect(filter);
+                filter.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+                noise.start(now);
+
+                // 2. Heavy Bass Recoil Punch
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(isHeavy ? 160 : 135, now);
+                osc.frequency.exponentialRampToValueAtTime(32, now + 0.12);
+
+                oscGain.gain.setValueAtTime(isHeavy ? 0.65 : 0.4, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+                osc.connect(oscGain);
+                oscGain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            }
 
             const brandText = 'VIP Tech Creations';
             const creationsStartIdx = brandText.indexOf('Creations');
@@ -1023,7 +1074,7 @@
                 backdrop.style.opacity = '0';
                 stage.style.transition = 'opacity 0.25s ease';
                 stage.style.opacity = '0';
-                skipHint.style.opacity = '0';
+                if (controls) controls.style.opacity = '0';
                 setTimeout(finishSplash, 260);
             }
 
@@ -1047,6 +1098,7 @@
                 });
                 later(impactMs, () => {
                     jolt(isLast ? 3.5 : 1.6);
+                    playGunSound(isLast);
                     node.flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 0 }], { duration: 480 });
                     emitSparks(node.sparkOrigin, isLast ? 12 : 4);
                     if (isLast) tagline.classList.add('active');
@@ -1058,7 +1110,7 @@
                 if (finished) return;
                 heat.classList.remove('active');
                 tagline.style.opacity = '0';
-                skipHint.style.opacity = '0';
+                if (controls) controls.style.opacity = '0';
                 anvil.style.opacity = '0';
                 backdrop.style.opacity = '0';
                 triggerHeroEntrance();
@@ -1157,7 +1209,6 @@
             }, { passive: true });
         }
 
-        let projectScrollTrigger = null;
         function renderProjects(filter = 'all', animateNow = false) {
             const grid = document.getElementById('projectsGrid');
             grid.innerHTML = '';
@@ -1228,10 +1279,8 @@
             if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
             gsap.registerPlugin(ScrollTrigger);
 
-            // Attach cursor spotlight to all static bento cards
             document.querySelectorAll('.bento-card').forEach(attachSpotlight);
 
-            // Lightweight Mouse Parallax on Hero Slashes (quickTo = 0 lag)
             if (window.matchMedia('(pointer: fine)').matches) {
                 const s1x = gsap.quickTo('#heroSlash1', 'x', { duration: 0.8, ease: 'power2.out' });
                 const s1y = gsap.quickTo('#heroSlash1', 'y', { duration: 0.8, ease: 'power2.out' });
@@ -1244,7 +1293,6 @@
                     s1x(x); s1y(y); s2x(-x); s2y(-y);
                 }, { passive: true });
 
-                // Magnetic Buttons (quickTo = 0 lag)
                 document.querySelectorAll('.magnetic-btn').forEach(btn => {
                     const bx = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power2.out' });
                     const by = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power2.out' });
@@ -1257,7 +1305,6 @@
                 });
             }
 
-            // Stats Strip Pop-In + Replayable Number Count-Up
             gsap.from('.stat-card', {
                 scale: 0.8, y: 28, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.5)', force3D: true,
                 scrollTrigger: {
@@ -1269,7 +1316,6 @@
                 }
             });
 
-            // Section Headers Reveal (Replays on scroll up/down)
             gsap.utils.toArray('.reveal-header').forEach(el => {
                 gsap.from(el, {
                     y: 36, opacity: 0, duration: 0.65, ease: 'power3.out', force3D: true,
@@ -1277,7 +1323,6 @@
                 });
             });
 
-            // Projects 3D Zoom-Pop Stagger (Replays on scroll up/down)
             gsap.from('.project-card', {
                 scale: 0.72, y: 55, opacity: 0, rotateX: 16,
                 duration: 0.65, stagger: { amount: 0.45, from: 'center' },
@@ -1285,7 +1330,6 @@
                 scrollTrigger: { trigger: '#projectsGrid', start: 'top 85%', toggleActions: 'play none none reverse' }
             });
 
-            // About Section Slide-In (Replays)
             gsap.from('.about-left', {
                 x: -45, opacity: 0, duration: 0.75, ease: 'power3.out', force3D: true,
                 scrollTrigger: { trigger: '#about', start: 'top 82%', toggleActions: 'play none none reverse' }
@@ -1295,13 +1339,11 @@
                 scrollTrigger: { trigger: '#about', start: 'top 82%', toggleActions: 'play none none reverse' }
             });
 
-            // Services Rows Stagger (Replays)
             gsap.from('.service-anim', {
                 x: -30, opacity: 0, duration: 0.6, stagger: 0.12, ease: 'power3.out', force3D: true,
                 scrollTrigger: { trigger: '#services', start: 'top 82%', toggleActions: 'play none none reverse' }
             });
 
-            // Skill Progress Bars Fill Animation (Replays)
             document.querySelectorAll('.skill-bar-fill').forEach(bar => {
                 gsap.fromTo(bar,
                     { width: '0%' },
@@ -1312,13 +1354,11 @@
                 );
             });
 
-            // Channels & Community Cards Stagger (Replays)
             gsap.from('.social-anim', {
                 y: 45, scale: 0.9, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'back.out(1.3)', force3D: true,
                 scrollTrigger: { trigger: '#channels', start: 'top 84%', toggleActions: 'play none none reverse' }
             });
 
-            // Contact Card Scale-In (Replays)
             gsap.from('#contactCard', {
                 scale: 0.92, y: 40, opacity: 0, duration: 0.75, ease: 'power3.out', force3D: true,
                 scrollTrigger: { trigger: '#contactCard', start: 'top 86%', toggleActions: 'play none none reverse' }
